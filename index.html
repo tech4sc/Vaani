@@ -787,6 +787,24 @@ const state = {
 const STORAGE_KEY = "jkbopee_cbt_history_v1";
 const LIBRARY_KEY = "jkbopee_cbt_library_v1";
 const SETTINGS_KEY = "jkbopee_cbt_settings_v1";
+const ACTIVE_TEST_KEY = "jkbopee_cbt_active_test_v1";
+
+function setActiveTest(testObj) {
+  state.loadedTestId = testObj.id;
+  state.loadedTitle = testObj.title;
+  state.loadedQuestions = testObj.questions;
+  safeSet(ACTIVE_TEST_KEY, testObj.id);
+}
+function restoreActiveTest() {
+  const savedId = safeGet(ACTIVE_TEST_KEY, null);
+  if (!savedId) return;
+  const found = getLibrary().find(t => t.id === savedId);
+  if (found) {
+    state.loadedTestId = found.id;
+    state.loadedTitle = found.title;
+    state.loadedQuestions = found.questions;
+  }
+}
 const NAME_KEY = "jkbopee_cbt_name_v2";
 
 function getExamSettings() {
@@ -842,9 +860,7 @@ function deleteTestFromLibrary(testId) {
   const custom = safeGet(LIBRARY_KEY, []).filter(t => t.id !== testId);
   safeSet(LIBRARY_KEY, custom);
   if (state.loadedTestId === testId) {
-    state.loadedTestId = "starter_2023_180";
-    state.loadedTitle = STARTER_TITLE;
-    state.loadedQuestions = STARTER_QUESTIONS;
+    setActiveTest({ id: "starter_2023_180", title: STARTER_TITLE, questions: STARTER_QUESTIONS });
   }
 }
 
@@ -975,9 +991,7 @@ function renderHome() {
     btn.addEventListener("click", () => {
       const t = getLibrary().find(x => x.id === btn.dataset.libLoad);
       if (!t) return;
-      state.loadedTestId = t.id;
-      state.loadedTitle = t.title;
-      state.loadedQuestions = t.questions;
+      setActiveTest(t);
       renderHome();
       showToast(`Loaded "${t.title}"`);
     });
@@ -986,9 +1000,7 @@ function renderHome() {
     btn.addEventListener("click", () => {
       const t = getLibrary().find(x => x.id === btn.dataset.libStart);
       if (!t) return;
-      state.loadedTestId = t.id;
-      state.loadedTitle = t.title;
-      state.loadedQuestions = t.questions;
+      setActiveTest(t);
       startExam(t.questions, t.title, getEffectiveMinutes(t.questions.length), "full", t.id);
     });
   });
@@ -1694,9 +1706,8 @@ async function handlePdfUpload(file) {
     statusEl.className = "rounded-xl p-3 text-xs font-medium border bg-emerald-50 border-emerald-200 text-emerald-800";
     statusEl.textContent = `Loaded ${qs.length} questions (${withKeys}/${qs.length} answers detected) from "${file.name}"!`;
 
-    state.loadedTestId = saveTestToLibrary(title, qs, "PDF");
-    state.loadedTitle = title;
-    state.loadedQuestions = qs;
+    const _pid = saveTestToLibrary(title, qs, "PDF");
+    setActiveTest({ id: _pid, title, questions: qs });
     renderHome();
 
     if (withKeys < qs.length) {
@@ -1765,9 +1776,7 @@ document.getElementById("shuffleToggle").addEventListener("change", e => {
 syncAdminSettingsUI();
 
 document.getElementById("resetStarterBtn").addEventListener("click", () => {
-  state.loadedTestId = "starter_2023_180";
-  state.loadedTitle = STARTER_TITLE;
-  state.loadedQuestions = STARTER_QUESTIONS;
+  setActiveTest({ id: "starter_2023_180", title: STARTER_TITLE, questions: STARTER_QUESTIONS });
   document.getElementById("pdfParseStatus").classList.add("hidden");
   renderHome();
   renderAdminList(); showToast("Reloaded built-in 2023-Pattern 180Q Mock.");
@@ -1818,9 +1827,8 @@ document.getElementById("jsonFileInput").addEventListener("change", async e => {
     if (data.noTimer === true) saveExamSettings({ timerMode: "none" });
     else if (typeof data.timerMinutes === "number" && data.timerMinutes > 0) saveExamSettings({ timerMode: "custom", customMinutes: data.timerMinutes });
     syncAdminSettingsUI();
-    state.loadedTestId = saveTestToLibrary(tTitle, qs, "JSON");
-    state.loadedTitle = tTitle;
-    state.loadedQuestions = qs;
+    const _jid = saveTestToLibrary(tTitle, qs, "JSON");
+    setActiveTest({ id: _jid, title: tTitle, questions: qs });
     renderHome();
     renderAdminList(); showToast(`Saved & loaded "${tTitle}" (${qs.length} Qs)!`);
   } catch {
@@ -1835,9 +1843,8 @@ document.getElementById("parsePasteBtn").addEventListener("click", () => {
   const qs = parseQuestionsFromText(txt);
   if (qs.length === 0) { showToast("Couldn't detect Q1. / A) / B) / C) / D) format.", true); return; }
   const pTitle = document.getElementById("pasteTitleInput").value.trim() || `Custom ${qs.length}Q Test`;
-  state.loadedTestId = saveTestToLibrary(pTitle, qs, "Pasted");
-  state.loadedTitle = pTitle;
-  state.loadedQuestions = qs;
+  const _tid = saveTestToLibrary(pTitle, qs, "Pasted");
+  setActiveTest({ id: _tid, title: pTitle, questions: qs });
   renderHome();
   renderAdminList(); showToast(`Saved & loaded "${pTitle}" (${qs.length} Qs)!`);
 });
@@ -2039,9 +2046,7 @@ function renderAdminList() {
     btn.addEventListener("click", () => {
       const t = getLibrary().find(x => x.id === btn.dataset.admLoad);
       if (!t) return;
-      state.loadedTestId = t.id;
-      state.loadedTitle = t.title;
-      state.loadedQuestions = t.questions;
+      setActiveTest(t);
       renderHome();
       showToast(`Active test set to "${t.title}"`);
     });
@@ -2124,6 +2129,7 @@ document.getElementById("applyManualKeyBtn").addEventListener("click", () => {
 });
 
 // Init
+restoreActiveTest();
 renderHome();
 switchView("viewHome");
 if (window.lucide) lucide.createIcons();
