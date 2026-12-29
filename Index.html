@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaani Portal</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #fdf2f8; color: #1f2937; }
+    .navy-bg { background: #9d174d; }
+    .navy-text { color: #9d174d; }
+    .svg-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .opt-svg svg { width: 64px; height: 64px; max-width: 100%; }
+    .palette-btn { transition: transform 0.08s ease, box-shadow 0.12s ease; }
+    .palette-btn:hover { transform: translateY(-1px); }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+    }
+    /* Custom thin scrollbar */
+    .thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #f9a8d4; border-radius: 999px; }
+
+    /* === Dark Espresso & Soft Bronze/Cream Theme (Warm, Bookish) === */
+    :root {
+      --bg-page: #120e0b;
+      --bg-card: #1b1511;
+      --bg-elev: #261e17;
+      --bg-hover: #31261e;
+      --border: #3a2d23;
+      --bronze: #b88454;
+      --bronze-soft: #e3c099;
+      --cream: #f5efe6;
+      --taupe: #b8a695;
+    }
+    body { background: var(--bg-page) !important; color: var(--cream) !important; }
+    .navy-bg { background: #261e17 !important; border-bottom: 1px solid var(--border); }
+    .navy-text { color: var(--cream) !important; }
+    .hero-plum {
+      background: linear-gradient(135deg, #1b140f 0%, #2b1f16 55%, #3d2a1c 100%) !important;
+      border: 1px solid #4a3728 !important;
+    }
+
+    /* Warm espresso surfaces */
+    .bg-white, .bg-slate-50, .bg-slate-50\/60, .bg-pink-50, .bg-pink-50\/40, .bg-pink-50\/60, .bg-pink-50\/80, .bg-pink-50\/90, .bg-fuchsia-50 {
+      background-color: var(--bg-card) !important;
+      color: var(--cream) !important;
+    }
+    .bg-slate-100, .bg-slate-200 { background-color: var(--bg-elev) !important; color: var(--cream) !important; }
+    .hover\:bg-slate-50:hover, .hover\:bg-slate-100:hover, .hover\:bg-slate-200:hover, .hover\:bg-pink-50:hover, .hover\:bg-pink-100:hover {
+      background-color: var(--bg-hover) !important;
+    }
+    .bg-pink-600, .bg-pink-500, .bg-pink-500\/80 {
+      background-color: #a97447 !important;
+      color: #fdfaf5 !important;
+    }
+    .bg-pink-100 {
+      background-color: rgba(194, 142, 92, 0.18) !important;
+      color: #e6c6a2 !important;
+    }
+    .bg-pink-400\/25 {
+      background-color: rgba(227, 192, 153, 0.14) !important;
+      border-color: rgba(227, 192, 153, 0.35) !important;
+    }
+    .hover\:bg-pink-700:hover, .hover\:bg-pink-800:hover, .hover\:bg-pink-500:hover {
+      background-color: #936239 !important;
+    }
+
+    /* Warm bronze-tinted borders */
+    .border-pink-100, .border-pink-200, .border-pink-300, .border-slate-100, .border-slate-200, .border-slate-300, .border-fuchsia-200, .border-\[\#660958\], .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: var(--border) !important;
+    }
+    .border-pink-500, .border-pink-600, .border-\[\#9d174d\] {
+      border-color: var(--bronze) !important;
+    }
+
+    /* Warm parchment typography */
+    .text-slate-900, .text-slate-800, .text-slate-700, .text-pink-950, .text-pink-900, .text-fuchsia-900 {
+      color: var(--cream) !important;
+    }
+    .text-slate-600, .text-slate-500, .text-slate-400 {
+      color: var(--taupe) !important;
+    }
+    .text-pink-800, .text-pink-700, .text-pink-600, .text-pink-200, .text-blue-600, .text-blue-700, .text-blue-800 {
+      color: var(--bronze-soft) !important;
+    }
+    .text-pink-100, .text-pink-50 { color: #dfd2c3 !important; }
+    .text-emerald-700, .text-emerald-800, .text-emerald-600 { color: #86efac !important; }
+    .text-rose-700, .text-rose-800, .text-rose-600, .text-rose-500 { color: #fda4af !important; }
+    .text-amber-800 { color: #fde68a !important; }
+
+    /* Soft semantic status fills */
+    .bg-emerald-50 { background-color: rgba(34, 197, 94, 0.13) !important; }
+    .bg-emerald-100 { background-color: rgba(34, 197, 94, 0.21) !important; }
+    .bg-rose-50 { background-color: rgba(244, 63, 94, 0.13) !important; }
+    .bg-rose-100 { background-color: rgba(244, 63, 94, 0.21) !important; }
+    .bg-amber-50, .bg-amber-50\/70 { background-color: rgba(217, 119, 6, 0.15) !important; }
+
+    /* Form controls */
+    input[type="text"], input[type="password"], input[type="number"], textarea {
+      background-color: #120e0b !important;
+      color: var(--cream) !important;
+      border-color: #4a3a2d !important;
+    }
+    input::placeholder, textarea::placeholder { color: #8b7766 !important; }
+
+    /* Keep black-stroke Reasoning SVGs crystal-clear on soft parchment backing */
+    .svg-box svg, .opt-svg svg {
+      background: #faf6f0;
+      border-radius: 8px;
+      padding: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #4a3a2d !important; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION -->
+  <header class="no-print navy-bg text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 shrink-0 min-w-0">
+        <button id="brandBtn" class="flex items-center gap-2 text-left focus:outline-none">
+          <span class="w-8 h-8 rounded-lg bg-pink-400/25 border border-pink-200/50 flex items-center justify-center shrink-0">
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-pink-200"></i>
+          </span>
+          <div id="brandTextWrap" class="leading-tight whitespace-nowrap">
+            <div class="text-sm sm:text-base font-bold tracking-tight">Vaani Portal</div>
+            <div id="headerSub" class="text-[11px] text-pink-100 hidden sm:block">Daily 80Q &bull; Tuesday 180Q</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Exam Mode Header Controls -->
+      <div id="examHeaderControls" class="hidden items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div id="timerPill" class="flex items-center gap-1 bg-white/10 border border-white/20 rounded-lg px-2 py-1.5 text-[11px] sm:text-sm font-mono font-bold whitespace-nowrap">
+          <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i>
+          <span id="timerText">03:00:00</span>
+        </div>
+        <button id="pauseBtn" title="Pause / Resume" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition shrink-0">
+          <i data-lucide="pause" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+        </button>
+        <button id="togglePaletteMobileBtn" class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-pink-500/80 hover:bg-pink-500 border border-pink-200/50 text-white text-[11px] sm:text-xs font-semibold flex items-center gap-1 transition whitespace-nowrap shrink-0">
+          <i data-lucide="grid-3x3" class="w-3.5 h-3.5 shrink-0"></i> <span class="hidden sm:inline">Questions</span><span class="sm:hidden">Qs</span>
+        </button>
+        <button id="submitTopBtn" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] sm:text-sm font-semibold shadow-sm transition whitespace-nowrap shrink-0">
+          Submit
+        </button>
+      </div>
+
+      <!-- Home Mode Header Controls -->
+      <div id="homeHeaderControls" class="flex items-center gap-2">
+        <button id="navHistoryBtn" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium flex items-center gap-1.5 transition">
+          <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">History</span>
+        </button>
+        <button id="navAdminBtn" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-xl shadow-xl text-sm font-medium text-white bg-slate-900 border border-slate-700 flex items-center gap-2"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
+
+    <!-- ==================== VIEW 1: HOME / UPLOAD / CONFIG ==================== -->
+    <section id="viewHome" class="space-y-6">
+
+      <!-- Hero Banner -->
+      <div class="rounded-2xl hero-plum border border-[#660958] text-white p-5 sm:p-7 shadow-lg relative overflow-hidden">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span id="todayBadge">Loading schedule...</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Vaani, you can do it</h1>
+            <p class="text-sm text-pink-50 leading-relaxed">
+              Pick today’s mock below to practice with a live timer, clickable A/B/C/D cards, negative marking (<span class="font-semibold">+1 / −0.25</span>), and instant review with explanations.
+            </p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4 min-w-[230px] space-y-2.5">
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-pink-50">Candidate Name</label>
+            <input id="studentNameInput" type="text" value="Vaani" placeholder="Enter name"
+              class="w-full px-3 py-2 rounded-lg bg-white text-slate-900 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-pink-200" />
+            <div class="flex items-center justify-between text-[11px] text-pink-50 pt-1">
+              <span>Marking Scheme</span>
+              <span class="font-bold text-white">+1.0 / −0.25</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean Student Workspace: Active Test Launcher -->
+      <div class="space-y-5">
+
+        <!-- Active Test & Quick Start -->
+        <div class="space-y-5">
+          <div class="bg-white rounded-2xl border border-pink-100 shadow-sm p-5 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-pink-600">Active Loaded Test</div>
+                <h2 id="activeTestTitle" class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">JKBOPEE B.Ed 2023-Pattern Full Mock</h2>
+                <p id="activeTestMeta" class="text-xs text-slate-500 mt-1">180 Questions &bull; 4 Sections &bull; Official Answer Key Verified</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-pink-50 border border-pink-200 text-pink-700 text-[11px] font-semibold">Ready</span>
+              </div>
+            </div>
+
+            <!-- Section Chips -->
+            <div id="activeSectionChips" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+
+            <!-- Launch Mode Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <button id="startDaily80Btn"
+                class="group text-left p-4 rounded-xl border-2 border-pink-200 bg-pink-50/80 hover:bg-pink-50 hover:border-pink-500 transition space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-md bg-pink-600 text-white text-[10px] font-bold uppercase tracking-wide">Daily Routine</span>
+                  <i data-lucide="zap" class="w-4 h-4 text-pink-600 group-hover:scale-110 transition"></i>
+                </div>
+                <div class="text-base font-bold text-slate-900">Start 80-Question Test</div>
+                <div id="daily80Desc" class="text-xs text-slate-600">Balanced 20×4 sections &bull; 80 min timer</div>
+              </button>
+
+              <button id="startFullBtn"
+                class="group text-left p-4 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-[#9d174d] transition space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-md navy-bg text-white text-[10px] font-bold uppercase tracking-wide">Tuesday Special</span>
+                  <i data-lucide="trophy" class="w-4 h-4 navy-text group-hover:scale-110 transition"></i>
+                </div>
+                <div id="fullBtnLabel" class="text-base font-bold text-slate-900">Start Full 180Q Mock</div>
+                <div id="fullBtnDesc" class="text-xs text-slate-600">Complete exam &bull; 180 min (3 hours)</div>
+              </button>
+            </div>
+
+            <!-- Custom Settings Accordion -->
+            <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+                <span class="font-semibold text-slate-700">Quick Custom:</span>
+                <label class="flex items-center gap-1.5">
+                  <input id="customCountInput" type="number" min="1" max="300" placeholder="Qs (e.g. 45)"
+                    class="w-24 px-2 py-1 border border-slate-200 rounded-md text-xs font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-pink-500" />
+                </label>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-preset-q="45" class="preset-q-btn px-2 py-0.5 rounded bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-700 text-[11px] font-bold">45</button>
+                  <button type="button" data-preset-q="60" class="preset-q-btn px-2 py-0.5 rounded bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-700 text-[11px] font-bold">60</button>
+                  <button type="button" data-preset-q="80" class="preset-q-btn px-2 py-0.5 rounded bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-700 text-[11px] font-bold">80</button>
+                </div>
+                <input id="customTimerInput" type="number" min="5" max="300" placeholder="Min"
+                  class="w-16 px-2 py-1 border border-slate-200 rounded-md text-xs font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-pink-500" />
+              </div>
+              <button id="startCustomBtn" class="px-3.5 py-1.5 rounded-lg navy-bg hover:bg-pink-800 text-white text-xs font-semibold transition">
+                Start Custom
+              </button>
+            </div>
+          </div>
+
+          <!-- Weekly Planner Strip -->
+          <div class="bg-white rounded-2xl border border-pink-100 shadow-sm p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="calendar-days" class="w-4 h-4 text-pink-600"></i>
+                Weekly Test Schedule
+              </h3>
+              <span class="text-[11px] text-slate-500">Mon–Sun 80Q &bull; Tue 180Q</span>
+            </div>
+            <div id="weekStrip" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Saved Test Library (Persistent across daily uploads) -->
+      <div class="bg-white rounded-2xl border border-pink-100 shadow-sm p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="library" class="w-4 h-4 text-pink-600"></i>
+              Saved Test Library
+            </h3>
+            <p class="text-[11px] text-slate-500 mt-0.5">Every test you upload stays saved here — reopen, review explanations, or retake anytime.</p>
+          </div>
+          <span id="libraryCountBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">1 test saved</span>
+        </div>
+        <div id="libraryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Recent Attempts Preview -->
+      <div id="homeRecentWrap" class="hidden bg-white rounded-2xl border border-pink-100 shadow-sm p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-slate-900">Recent Attempts</h3>
+          <button id="viewAllHistoryBtn" class="text-xs font-semibold text-pink-600 hover:underline">View all</button>
+        </div>
+        <div id="homeRecentList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: LIVE CBT EXAM ==================== -->
+    <section id="viewExam" class="hidden">
+      <!-- Section Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div id="examSectionTabs" class="flex flex-wrap items-center gap-1.5"></div>
+        <div id="examProgressPill" class="text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-full">
+          Answered: <span id="progAnswered" class="text-emerald-600">0</span> / <span id="progTotal">0</span>
+        </div>
+      </div>
+
+      <!-- Main CBT Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- QUESTION STAGE -->
+        <div class="lg:col-span-8 xl:col-span-9 bg-white rounded-2xl border border-pink-100 shadow-sm flex flex-col overflow-hidden">
+          <!-- Question Header -->
+          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button id="openQModalBtn" type="button" title="Jump to any question number" class="px-2.5 py-1 rounded-lg navy-bg hover:bg-pink-800 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                <span id="qBadgeNum">Q1</span>
+              </button>
+              <span id="qBadgeSec" class="px-2.5 py-1 rounded-lg bg-pink-100 text-pink-800 text-[11px] font-semibold">General English</span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] font-semibold">
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">+1</span>
+              <span id="qNegBadge" class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">−0.25</span>
+            </div>
+          </div>
+
+          <!-- Question Body -->
+          <div class="p-5 sm:p-6 space-y-5 flex-1 min-h-[340px]">
+            <!-- Optional Reading Passage -->
+            <div id="qContextBox" class="hidden rounded-xl bg-amber-50/70 border border-amber-200 p-4 text-sm text-slate-800 leading-relaxed"></div>
+
+            <!-- Stem -->
+            <div id="qStemText" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed"></div>
+
+            <!-- Optional Figure SVG -->
+            <div id="qFigureBox" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-4 flex justify-center items-center svg-box"></div>
+
+            <!-- Options Grid (A/B/C/D) -->
+            <div id="qOptionsGrid" class="grid gap-3"></div>
+          </div>
+
+          <!-- Bottom Action Bar -->
+          <div class="px-4 sm:px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2">
+              <button id="markReviewBtn" class="px-3 py-2 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+                <i data-lucide="flag" class="w-4 h-4"></i>
+                <span id="markReviewText">Mark for Review</span>
+              </button>
+              <button id="clearRespBtn" class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium transition">
+                Clear
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="prevQBtn" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-semibold flex items-center gap-1 transition">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i> Prev
+              </button>
+              <button id="nextQBtn" class="px-4 py-2 rounded-lg bg-pink-600 hover:bg-pink-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1 shadow-sm transition">
+                Save &amp; Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+          <div class="px-5 py-2 bg-white border-t border-slate-100 text-[11px] text-slate-400 hidden sm:flex items-center justify-between">
+            <span>Shortcuts: <kbd class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-600 font-mono">A</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-600 font-mono">B</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-600 font-mono">C</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-600 font-mono">D</kbd> select &bull; <kbd class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-600 font-mono">&larr;</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-600 font-mono">&rarr;</kbd> move &bull; <kbd class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-600 font-mono">M</kbd> flag</span>
+            <span id="examTitleMini" class="font-medium text-slate-500"></span>
+          </div>
+        </div>
+
+        <!-- QUESTION PALETTE SIDEBAR -->
+        <aside id="paletteSidebar" class="hidden lg:block lg:col-span-4 xl:col-span-3 bg-white rounded-2xl border border-pink-100 shadow-sm p-4 lg:sticky lg:top-20">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-900">Question Palette</h3>
+            <button id="closePaletteMobileBtn" class="lg:hidden p-1 rounded hover:bg-slate-100 text-slate-500">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Legend -->
+          <div class="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-600 mb-3 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Answered (<span id="cntAns">0</span>)</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-400 inline-block"></span> Unanswered (<span id="cntUnans">0</span>)</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Marked (<span id="cntMark">0</span>)</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Not Visited (<span id="cntNew">0</span>)</div>
+          </div>
+
+          <!-- Number Grid -->
+          <div id="paletteGrid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[380px] overflow-y-auto pr-1 thin-scroll"></div>
+
+          <button id="submitSideBtn" class="w-full mt-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+            Finish &amp; View Results
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RESULTS & REVIEW ==================== -->
+    <section id="viewResults" class="hidden space-y-6">
+      <!-- Top Scorecard -->
+      <div class="rounded-2xl navy-bg text-white p-6 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div>
+            <div class="text-xs font-semibold text-pink-100 uppercase tracking-wider">Test Completed</div>
+            <h2 id="resTitle" class="text-2xl font-extrabold mt-0.5">Results Summary</h2>
+            <p id="resMeta" class="text-xs text-slate-300 mt-1">Candidate: Vaani &bull; Time Taken: 00:00</p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3">
+              <div id="resNet" class="text-2xl font-extrabold text-emerald-300">0.00</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">Net Score</div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3">
+              <div id="resRaw" class="text-2xl font-extrabold text-white">0/0</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">Raw Correct</div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3">
+              <div id="resAcc" class="text-2xl font-extrabold text-pink-200">0%</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">Accuracy</div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3">
+              <div id="resNeg" class="text-2xl font-extrabold text-rose-300">−0.00</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">Penalty</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="no-print flex flex-wrap items-center gap-2.5 mt-5 pt-4 border-t border-white/15">
+          <button id="retakeWrongBtn" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Retake Wrong &amp; Skipped
+          </button>
+          <button id="printReviewBtn" class="px-4 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="printer" class="w-4 h-4"></i> Print / Save PDF
+          </button>
+          <button id="backHomeFromResBtn" class="px-4 py-2 rounded-lg bg-pink-500 hover:bg-pink-600 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="home" class="w-4 h-4"></i> New Test / Home
+          </button>
+        </div>
+      </div>
+
+      <!-- Analytics Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-pink-100 shadow-sm p-5">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">Section-wise Breakdown</h3>
+          <div class="relative h-64">
+            <canvas id="secChart"></canvas>
+          </div>
+        </div>
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-pink-100 shadow-sm p-5 overflow-x-auto">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">Score Table</h3>
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <th class="py-2.5 px-2 font-bold">Section</th>
+                <th class="py-2.5 px-2 font-bold text-center">Right</th>
+                <th class="py-2.5 px-2 font-bold text-center">Wrong</th>
+                <th class="py-2.5 px-2 font-bold text-center">Skip</th>
+                <th class="py-2.5 px-2 font-bold text-right">Net</th>
+              </tr>
+            </thead>
+            <tbody id="resSecTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Question-by-Question Review -->
+      <div class="bg-white rounded-2xl border border-pink-100 shadow-sm p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="text-base font-bold text-slate-900">Detailed Review</h3>
+          <div class="no-print flex flex-wrap gap-1.5 text-xs font-semibold">
+            <button data-rev-filter="wrong" class="rev-filter-btn px-3 py-1.5 rounded-lg bg-rose-600 text-white">Wrong</button>
+            <button data-rev-filter="skipped" class="rev-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Skipped</button>
+            <button data-rev-filter="correct" class="rev-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Correct</button>
+            <button data-rev-filter="all" class="rev-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">All</button>
+          </div>
+        </div>
+        <div id="revListContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: HISTORY ==================== -->
+    <section id="viewHistory" class="hidden space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Attempt History</h2>
+          <p class="text-xs text-slate-500">Saved locally in this browser</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="backupDataBtn" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Backup
+          </button>
+          <label class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1 cursor-pointer">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Restore
+            <input id="restoreDataInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+          <button id="clearHistoryBtn" class="px-3 py-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold">Clear All</button>
+          <button id="backHomeFromHistBtn" class="px-3.5 py-1.5 rounded-lg navy-bg text-white text-xs font-semibold">Back Home</button>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-pink-100 shadow-sm overflow-x-auto">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-xs text-slate-600 uppercase">
+              <th class="py-3 px-4 font-bold">Date</th>
+              <th class="py-3 px-4 font-bold">Candidate</th>
+              <th class="py-3 px-4 font-bold">Test</th>
+              <th class="py-3 px-4 font-bold text-center">Right / Wrong / Skip</th>
+              <th class="py-3 px-4 font-bold text-right">Net Score</th>
+              <th class="py-3 px-4 font-bold text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: ADMIN PANEL ==================== -->
+    <section id="viewAdmin" class="hidden space-y-5">
+      <div class="rounded-2xl navy-bg text-white p-5 shadow-md flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-pink-200">Admin Console</div>
+          <h2 class="text-xl font-extrabold">Upload &amp; Manage Daily Tests</h2>
+          <p class="text-xs text-pink-100 mt-0.5">All uploaded tests stay saved in Vaani’s Test Library automatically.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="navHostGuideBtn" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="globe" class="w-3.5 h-3.5"></i> Host Guide
+          </button>
+          <button id="exportJsonBtn" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export Active JSON
+          </button>
+          <button id="adminLogoutBtn" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-100 border border-slate-600 hover:bg-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Back to Student View
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6">
+                  <!-- RIGHT: Import New Daily PDF / JSON / Text -->
+        <div class="h-full">
+          <div class="bg-white rounded-2xl border border-pink-100 shadow-sm p-5 h-full flex flex-col">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-3">
+              <i data-lucide="upload-cloud" class="w-4 h-4 text-pink-600"></i>
+              Load New Test (Daily Swap)
+            </h3>
+
+            <!-- Import Tabs -->
+            <div class="flex bg-slate-100 rounded-lg p-1 mb-4 text-xs font-semibold">
+              <button data-import-tab="pdf" class="import-tab flex-1 py-1.5 rounded-md bg-white text-slate-900 shadow-sm transition">PDF Upload</button>
+              <button data-import-tab="json" class="import-tab flex-1 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition">JSON File</button>
+              <button data-import-tab="paste" class="import-tab flex-1 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition">Paste Text</button>
+            </div>
+
+            <!-- PDF TAB -->
+            <div id="importPanePdf" class="space-y-3 flex-1 flex flex-col">
+              <label id="pdfDropZone" for="pdfFileInput"
+                class="flex-1 min-h-[175px] border-2 border-dashed border-slate-300 hover:border-pink-400 hover:bg-pink-50/60 rounded-xl p-5 flex flex-col items-center justify-center text-center cursor-pointer transition">
+                <input id="pdfFileInput" type="file" accept=".pdf,application/pdf" class="hidden" />
+                <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center mb-3">
+                  <i data-lucide="file-text" class="w-6 h-6"></i>
+                </div>
+                <div class="text-sm font-bold text-slate-800">Drop your generated PDF here</div>
+                <div class="text-xs text-slate-500 mt-1">or click to browse (.pdf)</div>
+                <div class="text-[11px] text-slate-400 mt-3 leading-snug max-w-xs">
+                  Reads 2-column JKBOPEE mock PDFs, extracts Q1–Q180, options A–D, sections &amp; the Answer Key automatically in your browser.
+                </div>
+              </label>
+              <div id="pdfParseStatus" class="hidden rounded-xl p-3 text-xs font-medium border"></div>
+            </div>
+
+            <!-- JSON TAB -->
+            <div id="importPaneJson" class="hidden space-y-3 flex-1 flex flex-col">
+              <label for="jsonFileInput"
+                class="flex-1 min-h-[175px] border-2 border-dashed border-slate-300 hover:border-pink-400 hover:bg-pink-50/60 rounded-xl p-5 flex flex-col items-center justify-center text-center cursor-pointer transition">
+                <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3">
+                  <i data-lucide="braces" class="w-6 h-6"></i>
+                </div>
+                <div class="text-sm font-bold text-slate-800">Upload exported test JSON</div>
+                <div class="text-xs text-slate-500 mt-1">Preserves figure SVGs &amp; passages perfectly</div>
+              </label>
+            </div>
+
+            <!-- PASTE TAB -->
+            <div id="importPanePaste" class="hidden space-y-2.5 flex-1 flex flex-col">
+              <input id="pasteTitleInput" type="text" placeholder="Test title (e.g., Wednesday Daily 80Q)"
+                class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-pink-500" />
+              <textarea id="pasteTextArea" rows="6"
+                placeholder="Paste questions like:&#10;Q1. Capital of France?&#10;A) Berlin B) Paris C) Rome D) Madrid&#10;...&#10;Answer Key: 1-B 2-D"
+                class="w-full flex-1 px-3 py-2 rounded-lg border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-pink-500 thin-scroll"></textarea>
+              <button id="parsePasteBtn" class="w-full py-2 rounded-lg bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold transition">
+                Parse &amp; Load Questions
+              </button>
+            </div>
+
+            <!-- Quick Reset to Starter -->
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span class="text-slate-500">Default mock bundled inside</span>
+              <button id="resetStarterBtn" class="font-semibold text-pink-600 hover:text-pink-700">Reload 2023 Full 180Q</button>
+            </div>
+          </div>
+        </div>
+
+        </div>
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-white rounded-2xl border border-pink-100 shadow-sm p-5 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">Default Exam Settings</h3>
+            <div class="flex flex-wrap items-center gap-4 text-xs text-slate-700">
+              <label class="flex items-center gap-2 cursor-pointer select-none">
+                <input id="negMarkToggle" type="checkbox" checked class="w-4 h-4 rounded text-pink-600 focus:ring-pink-500" />
+                <span class="font-medium">−0.25 Negative Marking</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer select-none">
+                <input id="shuffleToggle" type="checkbox" class="w-4 h-4 rounded text-pink-600 focus:ring-pink-500" />
+                <span class="font-medium">Shuffle Questions</span>
+              </label>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+              Tip: Uploading a <strong>.json</strong> test file preserves all crisp SVG figures, passages, and automatic explanations with zero formatting errors.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-pink-100 shadow-sm p-5 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">Manage Saved Tests</h3>
+            <div id="adminTestList" class="space-y-2 max-h-[290px] overflow-y-auto pr-1 thin-scroll"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Submit Confirmation Modal -->
+  <div id="submitModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+          <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Submit your test?</h3>
+          <p class="text-xs text-slate-500">You won’t be able to change answers after submitting.</p>
+        </div>
+      </div>
+      <div id="submitStatsGrid" class="grid grid-cols-3 gap-2 text-center bg-slate-50 rounded-xl p-3 border border-slate-200 text-xs"></div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="cancelSubmitBtn" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">Keep Going</button>
+        <button id="confirmSubmitBtn" class="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm">Yes, Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <form id="adminLoginForm" class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-pink-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-pink-100 text-pink-700 flex items-center justify-center">
+            <i data-lucide="shield" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Admin Login</h3>
+            <p class="text-[11px] text-slate-500">Upload &amp; manage tests</p>
+          </div>
+        </div>
+        <button type="button" id="closeAdminLoginBtn" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="space-y-2.5">
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-600 mb-1">Username</label>
+          <input id="adminUserInput" type="text" autocomplete="username" placeholder="admin"
+            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-600 mb-1">Password</label>
+          <input id="adminPassInput" type="password" autocomplete="current-password" placeholder="•••••"
+            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500" />
+        </div>
+        <div id="adminLoginErr" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
+          Invalid username or password.
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" id="cancelAdminLoginBtn" class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
+        <button type="submit" class="px-4 py-2 rounded-lg navy-bg hover:bg-pink-800 text-white text-xs font-bold shadow-sm">Sign In</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Host Guide Modal -->
+  <div id="hostModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="globe" class="w-5 h-5 text-pink-600"></i>
+          How to Host Free &amp; Swap Tests Daily
+        </h3>
+        <button id="closeHostModalBtn" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+        <div class="flex gap-3">
+          <span class="w-6 h-6 rounded-full bg-pink-100 text-pink-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+          <div><strong>Save this page once:</strong> Download this single <code>JKBOPEE_BEd_CBT_Platform.html</code> file and rename it to <code>index.html</code>.</div>
+        </div>
+        <div class="flex gap-3">
+          <span class="w-6 h-6 rounded-full bg-pink-100 text-pink-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <div><strong>Host free in 30 seconds:</strong> Drag the folder containing <code>index.html</code> onto <strong>Netlify Drop</strong> (or upload to a free <strong>GitHub Pages</strong> repo). You’ll get a permanent shareable link to send her!</div>
+        </div>
+        <div class="flex gap-3">
+          <span class="w-6 h-6 rounded-full bg-pink-100 text-pink-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <div><strong>Change the test every day:</strong> She can open the link and drop the daily PDF directly into <em>PDF Upload</em> — or you can export a clean <code>.json</code> file and send it on WhatsApp for instant 1-click loading with zero formatting glitches!</div>
+        </div>
+      </div>
+      <div class="bg-pink-50 border border-pink-200 rounded-xl p-3 text-xs text-pink-900">
+        <strong>Tip for figure questions:</strong> PDF text parsers cannot extract embedded SVG drawings cleanly from PDF pages. For papers with reasoning figures, ask Gemini for the matching <code>.json</code> export alongside the PDF (or use this built-in 2023 Mock, which already includes all crisp SVG figures).
+      </div>
+      <div class="flex justify-end">
+        <button id="okHostModalBtn" class="px-4 py-2 rounded-lg navy-bg text-white text-sm font-semibold">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Question Number Navigator Modal -->
+  <div id="qNavModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-pink-100 overflow-hidden">
+      <div class="px-5 py-3.5 bg-pink-50 border-b border-pink-100 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="layout-grid" class="w-4 h-4 text-pink-600"></i>
+            Jump to Question
+          </h3>
+          <p class="text-[11px] text-slate-500">Tap any number to open that question right away</p>
+        </div>
+        <button id="closeQNavModalBtn" class="p-1.5 rounded-lg hover:bg-pink-100 text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="px-5 py-2.5 border-b border-slate-100 flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Answered (<span id="mCntAns">0</span>)</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-400 inline-block"></span> Unanswered (<span id="mCntUnans">0</span>)</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Marked (<span id="mCntMark">0</span>)</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Not Visited (<span id="mCntNew">0</span>)</span>
+      </div>
+      <div class="p-4 overflow-y-auto thin-scroll flex-1">
+        <div id="qNavModalGrid" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Missing Answer Key Modal (for uploaded PDFs without detected key) -->
+  <div id="keyWarnModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">Answer Key Partially Missing</h3>
+      <p id="keyWarnText" class="text-xs text-slate-600 leading-relaxed"></p>
+      <textarea id="manualKeyInput" rows="4" placeholder="Optional: Paste answers like 1-A 2-C 3-D 4-B or one per line (A, C, D, B...)"
+        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-pink-500"></textarea>
+      <div class="flex justify-end gap-2">
+        <button id="skipManualKeyBtn" class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Continue Anyway</button>
+        <button id="applyManualKeyBtn" class="px-4 py-2 rounded-lg bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold">Apply Answers</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ==================== EMBEDDED STARTER DATA (2023-PATTERN 180Q) ====================
+const STARTER_TITLE = "JKBOPEE B.Ed 2023-Pattern Full Mock";
+const STARTER_QUESTIONS = [{"id":1,"section":"General English","stem":"Rearrange to form a meaningful sentence:<br/>P: in shaping young minds   Q: plays a vital role   R: a dedicated teacher   S: for a brighter tomorrow","options":["RPQS","SRQP","QRPS","RQPS"],"answer":"D"},{"id":2,"section":"General English","stem":"When the guest speaker arrived, the audience __________ already taken their seats.","options":["were","have","has","had"],"answer":"D"},{"id":3,"section":"General English","stem":"We must buy a new battery because the old one __________ yesterday.","options":["runs out","ran out","is running out","will run out"],"answer":"B"},{"id":4,"section":"General English","stem":"People generally judge information to be more trustworthy when it is easy to read and follow.","options":["True","Not Given","Insufficient Data","False"],"answer":"A","context":"Cognitive psychologists observe that reading fluency strongly shapes human judgment. Statements printed in clear, high-contrast fonts or expressed in simple phrasing are processed rapidly by the brain. Because effortless processing feels comfortable, readers frequently mistake easy-to-read claims for more accurate or trustworthy statements—even when the underlying evidence is identical."},{"id":5,"section":"General English","stem":"He aspires to study at __________ university in Europe.","options":["No Article","an","the","a"],"answer":"D"},{"id":6,"section":"General English","stem":"She carried __________ umbrella because the sky looked overcast.","options":["the","an","No Article","a"],"answer":"B"},{"id":7,"section":"General English","stem":"<em>The window pane had been shattered by the strong gale.</em>","options":["The strong gale is shattering the window pane.","The strong gale has shattered the window pane.","The strong gale shattered the window pane.","The strong gale had shattered the window pane."],"answer":"D"},{"id":8,"section":"General English","stem":"<em>The choir performed the national anthem with great pride.</em>","options":["The national anthem had been performed by the choir.","The national anthem will be performed by the choir.","The national anthem is performed by the choir.","The national anthem was performed by the choir with great pride."],"answer":"D"},{"id":9,"section":"General English","stem":"The young one of a <strong>Goat</strong> is:","options":["Lamb","Cub","Kid","Calf"],"answer":"C"},{"id":10,"section":"General English","stem":"The young one of a <strong>Deer</strong> is:","options":["Foal","Colt","Fawn","Joey"],"answer":"C"},{"id":11,"section":"General English","stem":"Direct form of: <em>He remarked that honesty was always rewarded.</em>","options":["He remarked, “Honesty is always rewarded.”","He asked, “Is honesty rewarded?”","He said, “Honesty will be rewarded.”","He told, “Honesty had been rewarded.”"],"answer":"A"},{"id":12,"section":"General English","stem":"Direct form of: <em>She said that her brother was painting a landscape.</em>","options":["She said, “My brother had painted a landscape.”","She said, “My brother paints a landscape.”","She said, “My brother was painting a landscape.”","She said, “My brother is painting a landscape.”"],"answer":"D"},{"id":13,"section":"General English","stem":"Choose the correct question tag: <em>You have submitted your form, __________?</em>","options":["have you","didn’t you","haven’t you","won’t you"],"answer":"C"},{"id":14,"section":"General English","stem":"Choose the correct question tag: <em>He seldom arrives late, __________?</em>","options":["does he","isn’t he","did he","doesn’t he"],"answer":"A"},{"id":15,"section":"General English","stem":"Identify the degree of comparison: <em>Lead is heavier than aluminium.</em>","options":["Positive","Comparative","Superlative","None of these"],"answer":"B"},{"id":16,"section":"General English","stem":"Choose the superlative form of <strong>“little”</strong>:","options":["Littlest","Least","Less","Lesser"],"answer":"B"},{"id":17,"section":"General English","stem":"One who draws maps and charts:","options":["Choreographer","Calligrapher","Lexicographer","Cartographer"],"answer":"D"},{"id":18,"section":"General English","stem":"A person who speaks very little:","options":["Taciturn","Verbose","Loquacious","Garrulous"],"answer":"A"},{"id":19,"section":"General English","stem":"Synonym of <strong>“Candid”</strong>:","options":["Timid","Frank","Deceitful","Vague"],"answer":"B"},{"id":20,"section":"General English","stem":"Synonym of <strong>“Resilient”</strong>:","options":["Careless","Adaptable","Fragile","Rigid"],"answer":"B"},{"id":21,"section":"General English","stem":"That was the __________ decision he had ever made.","options":["worse","baddest","worst","bad"],"answer":"C"},{"id":22,"section":"General English","stem":"There were __________ spectators inside the stadium for the final match.","options":["much","any","little","many"],"answer":"D"},{"id":23,"section":"General English","stem":"Choose the correctly punctuated sentence:","options":["Tagore, the famous poet wrote Gitanjali.","Tagore the, famous poet wrote Gitanjali.","Tagore the famous poet wrote Gitanjali.","Tagore, the famous poet, wrote Gitanjali."],"answer":"D"},{"id":24,"section":"General English","stem":"Choose the correctly punctuated sentence:","options":["She asked, where is the library.","She asked “Where is the library?”","She asked “Where is the library.”","She asked, “Where is the library?”"],"answer":"D"},{"id":25,"section":"General English","stem":"Plural form of the underlined word: A new <u>syllabus</u> was approved.","options":["Syllabuses","Syllaba","Syllabi","Syllabuss"],"answer":"C"},{"id":26,"section":"General English","stem":"Identify the plural of <strong>Index</strong> (in mathematics):","options":["Indices","Indica","Indexes","Indexs"],"answer":"A"},{"id":27,"section":"General English","stem":"Correct the sentence: <em>One of my friend live in Jammu.</em>","options":["One of my friends live in Jammu.","One of my friends lives in Jammu.","One of my friend lives in Jammu.","One of my friend living in Jammu."],"answer":"B"},{"id":28,"section":"General English","stem":"Find the error part: <em>The quality (1) / of these apples (2) / are very (3) / impressive. (4)</em>","options":["2","1","4","3"],"answer":"D"},{"id":29,"section":"General English","stem":"We will start the meeting __________ the chairperson arrives.","options":["lest","until","unless","as soon as"],"answer":"D"},{"id":30,"section":"General English","stem":"No sooner did the sun set __________ the temperature dropped sharply.","options":["then","when","than","so"],"answer":"C"},{"id":31,"section":"General English","stem":"The two sisters always helped __________ during exams.","options":["every other","each other","one another","either"],"answer":"B"},{"id":32,"section":"General English","stem":"He had __________ time left, so he hurried to the bus stop.","options":["several","many","few","little"],"answer":"D"},{"id":33,"section":"General English","stem":"The committee gave a __________ overview of the annual budget.","options":["bird’s-eye view","silver lining","cold shoulder","wild goose chase"],"answer":"A"},{"id":34,"section":"General English","stem":"After years of health trouble, he finally decided to __________ and stop smoking.","options":["kick the bucket","kick the habit","hit the sack","bite the bullet"],"answer":"B"},{"id":35,"section":"General English","stem":"Winning the national debate trophy was a proud __________ for our college.","options":["black sheep","feather in the cap","tip of the iceberg","red herring"],"answer":"B"},{"id":36,"section":"General English","stem":"After the controversy, the actress chose to __________ until the media calmed down.","options":["face the music","keep a low profile","call it a day","burn her boats"],"answer":"B"},{"id":37,"section":"General English","stem":"What did the travellers use to cross the swollen mountain stream?","options":["A narrow wooden footbridge","Swimming alone","A steel railway bridge","Rubber rafts"],"answer":"A","context":"Early at dawn, the travellers reached a swollen mountain stream. A narrow wooden footbridge swayed gently above the rushing water while local porters steadied the pack mules crossing in single file. On the far bank, lanterns glowed faintly inside a stone rest house waiting to shelter them from the biting wind."},{"id":38,"section":"General English","stem":"What stood waiting on the far bank?","options":["A bustling market","A modern airport","A dense pine orchard","A stone rest house"],"answer":"D","context":"Early at dawn, the travellers reached a swollen mountain stream. A narrow wooden footbridge swayed gently above the rushing water while local porters steadied the pack mules crossing in single file. On the far bank, lanterns glowed faintly inside a stone rest house waiting to shelter them from the biting wind."},{"id":39,"section":"General English","stem":"Change compound to complex: <em>Work hard or you will fail.</em>","options":["You failed because you worked hard.","Unless you work hard, you will fail.","Work hard unless you fail.","If you work hard you will fail."],"answer":"B"},{"id":40,"section":"General English","stem":"Change simple to complex: <em>On seeing the teacher, the students stood up.</em>","options":["The students stood up on the teacher.","When the students saw the teacher, they stood up.","Because of seeing, the teacher stood up.","The teacher saw and stood up."],"answer":"B"},{"id":41,"section":"General English","stem":"Choose the correctly spelt word:","options":["Embarassment","Embarrasment","Embarresment","Embarrassment"],"answer":"D"},{"id":42,"section":"General English","stem":"Choose the correctly spelt word:","options":["Perserverance","Persaverance","Perseverance","Perseverence"],"answer":"C"},{"id":43,"section":"General English","stem":"Opposite gender of <strong>Duke</strong>:","options":["Countess","Princess","Empress","Duchess"],"answer":"D"},{"id":44,"section":"General English","stem":"Opposite gender of <strong>Bull</strong>:","options":["Cow","Mare","Doe","Ewe"],"answer":"A"},{"id":45,"section":"General English","stem":"Rearrange: <em>before / seen / were / dark / storm / clouds / the</em>","options":["Dark clouds were seen before the storm.","Clouds storm dark were seen before the.","Before the dark clouds were seen storm.","The storm were seen before dark clouds."],"answer":"A"},{"id":46,"section":"General Awareness","stem":"The famous cave temple dedicated to Lord Shiva located in <strong>Jammu</strong> region is:","options":["Ellora","Elephanta","Ajanta","Shiv Khori"],"answer":"D"},{"id":47,"section":"General Awareness","stem":"Which type of forest dominates the mid-altitude slopes of the <strong>Kashmir Valley</strong>?","options":["Temperate Coniferous Forest","Tropical Rainforest","Mangrove Forest","Desert Scrub"],"answer":"A"},{"id":48,"section":"General Awareness","stem":"The <strong>Red Data Book</strong> (published by IUCN) provides authoritative information on:","options":["Mountain peaks","Only garden plants","Soil types only","Endangered and threatened species of plants &amp; animals"],"answer":"D"},{"id":49,"section":"General Awareness","stem":"In which year were the <strong>Khelo India Youth Games</strong> first launched?","options":["2020","2018","2016","2022"],"answer":"B"},{"id":50,"section":"General Awareness","stem":"Which celebrated badminton coach received the <strong>Dronacharya Award</strong> (2009) for mentoring stars like Saina Nehwal and P. V. Sindhu?","options":["Kapil Dev","Prakash Padukone","Pullela Gopichand","Suresh Kalmadi"],"answer":"C"},{"id":51,"section":"General Awareness","stem":"Which members of the UN Security Council hold <strong>veto power</strong>?","options":["The 5 permanent members","All 15 members","The 10 non-permanent members","General Assembly Chair"],"answer":"A"},{"id":52,"section":"General Awareness","stem":"How many <strong>total member states</strong> currently make up the United Nations?","options":["185","198","190","193"],"answer":"D"},{"id":53,"section":"General Awareness","stem":"India’s highest civilian honour, the <strong>Bharat Ratna</strong>, was instituted in which year?","options":["1950","1947","1954","1960"],"answer":"C"},{"id":54,"section":"General Awareness","stem":"The <strong>Ramanujan Prize</strong> is awarded annually to young mathematicians from:","options":["North America only","Europe only","Australia only","Developing countries"],"answer":"D"},{"id":55,"section":"General Awareness","stem":"The <strong>Major Dhyan Chand Award</strong> (lifetime) is associated with:","options":["Journalism","Sports and games","Classical dance","Architecture"],"answer":"B"},{"id":56,"section":"General Awareness","stem":"Which renowned poet is famously hailed as the pioneer of modern <strong>Dogri literature</strong>?","options":["Amrita Pritam","Sarojini Naidu","Mahadevi Verma","Padma Sachdev"],"answer":"D"},{"id":57,"section":"General Awareness","stem":"Who is celebrated as the greatest poetess of medieval Kashmir, famous for her mystic <em>Vakhs</em>?","options":["Lal Ded (Lalleshwari)","Habba Khatoon","Mira Bai","Arnimal"],"answer":"A"},{"id":58,"section":"General Awareness","stem":"The parliamentary system of government in the Indian Constitution was primarily borrowed from:","options":["Japan","USA","Germany","United Kingdom (Britain)"],"answer":"D"},{"id":59,"section":"General Awareness","stem":"Which Article under the <strong>Directive Principles of State Policy (DPSP)</strong> deals with Uniform Civil Code?","options":["Article 50","Article 48","Article 44","Article 40"],"answer":"C"},{"id":60,"section":"General Awareness","stem":"Which Indian coast is most frequently affected by tropical cyclones originating in the <strong>Bay of Bengal</strong>?","options":["West Coast (Konkan)","East Coast (Odisha &amp; Andhra Pradesh)","Kutch Coast","Malabar Coast"],"answer":"B"},{"id":61,"section":"General Awareness","stem":"Which natural fibre is popularly called the <strong>“Golden Fibre”</strong> of India?","options":["Wool","Silk","Cotton","Jute"],"answer":"D"},{"id":62,"section":"General Awareness","stem":"In which season does <strong>Saffron (Kesar)</strong> bloom in Pampore, Jammu &amp; Kashmir?","options":["Spring","Summer","Autumn","Peak Winter"],"answer":"C"},{"id":63,"section":"General Awareness","stem":"Who was the first Indian woman to climb <strong>Mount Everest twice</strong>?","options":["Bachendri Pal","Arunima Sinha","Premlata Agarwal","Santosh Yadav"],"answer":"D"},{"id":64,"section":"General Awareness","stem":"Who won India’s <strong>first-ever individual Olympic medal</strong> (bronze in wrestling, 1952 Helsinki)?","options":["K. D. Jadhav","Karnam Malleswari","Milkha Singh","P. T. Usha"],"answer":"A"},{"id":65,"section":"General Awareness","stem":"In 2023, large inferred deposits of <strong>Lithium</strong> were discovered in which district of Jammu &amp; Kashmir?","options":["Anantnag","Kupwara","Reasi","Kathua"],"answer":"C"},{"id":66,"section":"General Awareness","stem":"Who was the first Indian bowler to take a <strong>hat-trick in a Cricket World Cup</strong> match (1987)?","options":["Anil Kumble","Harbhajan Singh","Kapil Dev","Chetan Sharma"],"answer":"D"},{"id":67,"section":"General Awareness","stem":"<strong>Chashme Shahi</strong> Mughal garden in Srinagar was built during the reign of:","options":["Babur","Akbar","Shah Jahan","Aurangzeb"],"answer":"C"},{"id":68,"section":"General Awareness","stem":"The <strong>Treaty of Amritsar</strong> (1846) was signed between the British East India Company and:","options":["Maharaja Ranbir Singh","Maharaja Gulab Singh","Ranjit Singh","Maharaja Hari Singh"],"answer":"B"},{"id":69,"section":"General Awareness","stem":"The <strong>Baglihar Dam</strong> in Ramban district is built across which river?","options":["Jhelum","Indus","Ravi","Chenab"],"answer":"D"},{"id":70,"section":"General Awareness","stem":"The <strong>Sardar Sarovar Dam</strong> in Gujarat is built on which major river?","options":["Krishna","Godavari","Narmada","Tapi"],"answer":"C"},{"id":71,"section":"General Awareness","stem":"<strong>Dachigam National Park</strong> is located near which city in J&amp;K?","options":["Jammu","Srinagar","Kishtwar","Poonch"],"answer":"B"},{"id":72,"section":"General Awareness","stem":"In which year were <strong>Dogri, Maithili, Bodo, and Santhali</strong> added to the Eighth Schedule (92nd Amendment)?","options":["2015","1992","2010","2003 (eff. 2004)"],"answer":"D"},{"id":73,"section":"General Awareness","stem":"What is the chemical name of <strong>Vitamin B1 (Thiamine)</strong>?","options":["Cobalamin","Thiamine","Niacin","Riboflavin"],"answer":"B"},{"id":74,"section":"General Awareness","stem":"Which gas is primarily responsible for the <strong>greenhouse effect</strong> and global warming?","options":["Carbon Dioxide","Argon","Neon","Nitrogen"],"answer":"A"},{"id":75,"section":"General Awareness","stem":"Who was the first Indian woman to win a <strong>Grand Slam title</strong> in tennis (doubles)?","options":["Saina Nehwal","Sania Mirza","Anju Bobby George","P. V. Sindhu"],"answer":"B"},{"id":76,"section":"General Awareness","stem":"Which country won the inaugural <strong>ICC World Test Championship</strong> (2021)?","options":["New Zealand","India","Australia","England"],"answer":"A"},{"id":77,"section":"General Awareness","stem":"<strong>Delta</strong> landforms at river mouths are primarily created by:","options":["River deposition","Volcanic eruption","Glacial melting","Wind erosion"],"answer":"A"},{"id":78,"section":"General Awareness","stem":"Which is the <strong>largest plateau</strong> in the world (often called the “Roof of the World”)?","options":["Malwa Plateau","Tibetan Plateau","Chota Nagpur Plateau","Deccan Plateau"],"answer":"B"},{"id":79,"section":"General Awareness","stem":"Who was the <strong>first Muslim Sultan</strong> of Kashmir (Shah Mir dynasty, 1339)?","options":["Shams-ud-Din Shah Mir","Sultan Sikandar","Zain-ul-Abidin","Yusuf Shah Chak"],"answer":"A"},{"id":80,"section":"General Awareness","stem":"Who was the <strong>only Sadar-e-Riyasat</strong> (1952–1965) of the erstwhile state of Jammu &amp; Kashmir?","options":["Sheikh Abdullah","Dr. Karan Singh","Gulab Singh","Hari Singh"],"answer":"B"},{"id":81,"section":"General Awareness","stem":"Which language is written in the <strong>Takri</strong> script historically in parts of Jammu &amp; Himachal?","options":["Malayalam","Tamil","Bengali","Dogri (traditional)"],"answer":"D"},{"id":82,"section":"General Awareness","stem":"Where is the headquarters of <strong>UNICEF</strong> located?","options":["Paris","New York","Geneva","Vienna"],"answer":"B"},{"id":83,"section":"General Awareness","stem":"Which expansion country joined <strong>BRICS</strong> in 2010 before the 2024 expansion?","options":["South Africa","Iran","Egypt","Ethiopia"],"answer":"A"},{"id":84,"section":"General Awareness","stem":"<strong>World Environment Day</strong> is celebrated globally every year on:","options":["11 July","16 September","22 April","5 June"],"answer":"D"},{"id":85,"section":"General Awareness","stem":"<strong>Right to Information (RTI) Act</strong> was enacted in India in which year?","options":["2002","2008","2005","2010"],"answer":"C"},{"id":86,"section":"General Awareness","stem":"Who founded the famous newspaper <strong>Kesari</strong> (Marathi) during the Indian freedom struggle?","options":["Bal Gangadhar Tilak","Gopal Krishna Gokhale","Dadabhai Naoroji","Mahatma Gandhi"],"answer":"A"},{"id":87,"section":"General Awareness","stem":"The <strong>Chenani–Nashri Tunnel</strong> connects Chenani with Nashri on which National Highway?","options":["NH-1","NH-44","NH-244","NH-154"],"answer":"B"},{"id":88,"section":"General Awareness","stem":"What is the installed capacity of the <strong>Kishanganga Hydroelectric Project</strong> in Bandipora?","options":["330 MW","240 MW","480 MW","690 MW"],"answer":"A"},{"id":89,"section":"General Awareness","stem":"Where is Jammu &amp; Kashmir’s well-known <strong>coal-based thermal power station</strong> located?","options":["Sonamarg","Kalakote","Gulmarg","Pahalgam"],"answer":"B"},{"id":90,"section":"General Awareness","stem":"Which iconic monument complex in Jammu served as the royal residence of the Dogra rulers?","options":["Shalimar Bagh","Bahu Fort Temple","Pari Mahal","Mubarak Mandi Palace"],"answer":"D"},{"id":91,"section":"Teaching Aptitude","stem":"In education, the <strong>curriculum</strong> is best compared to:","options":["A single textbook","An attendance register","A punishment rulebook","A blueprint or roadmap guiding all learning experiences"],"answer":"D"},{"id":92,"section":"Teaching Aptitude","stem":"The Greek root word <em>paidagōgia</em> (pedagogy) literally means:","options":["To isolate a child","To lead a child","To test a child","To punish a child"],"answer":"B"},{"id":93,"section":"Teaching Aptitude","stem":"Without a well-planned curriculum, the broader aims of school education:","options":["Can easily be achieved by guesswork","Become irrelevant","Cannot be achieved systematically","Need no teachers"],"answer":"C"},{"id":94,"section":"Teaching Aptitude","stem":"What is the single most important quality when writing on the <strong>blackboard</strong>?","options":["Filling the board without margins","Writing only in red chalk","Clear, legible, well-spaced writing visible from the last row","Tiny decorative cursive"],"answer":"C"},{"id":95,"section":"Teaching Aptitude","stem":"For truly meaningful learning, who should play an <strong>active role</strong>?","options":["Administrators only","Students only","Both teachers and students (supported by parents)","Teachers only"],"answer":"C"},{"id":96,"section":"Teaching Aptitude","stem":"“Learning is the modification of behaviour through experience and training” was defined by:","options":["Newton","Darwin","Gates and others","Einstein"],"answer":"C"},{"id":97,"section":"Teaching Aptitude","stem":"<strong>Reinforcement</strong> (praise, feedback, reward) is a core principle of:","options":["Punitive detention","Textbook printing","Operant Conditioning / Learning","Classical memorization"],"answer":"C"},{"id":98,"section":"Teaching Aptitude","stem":"Modern psychology describes learning as a __________ and __________ process.","options":["Complex; active","Simple; passive","Static; isolated","Linear; mechanical"],"answer":"A"},{"id":99,"section":"Teaching Aptitude","stem":"In the <strong>5E Instructional Model</strong>, the first phase that sparks curiosity and activates prior knowledge is:","options":["Engage","Evaluate","Explain","Elaborate"],"answer":"A"},{"id":100,"section":"Teaching Aptitude","stem":"In <strong>Kolb’s Experiential Learning Cycle</strong>, which step involves thinking back over what happened during an activity?","options":["Reflective Observation","Active Experimentation","Rote Recall","Abstract Conceptualization"],"answer":"A"},{"id":101,"section":"Teaching Aptitude","stem":"For sustainable, lifelong learning, a student needs both:","options":["Daily memorization tests","Fear and strict silence","Competency (skills) and intrinsic motivation","Expensive gadgets only"],"answer":"C"},{"id":102,"section":"Teaching Aptitude","stem":"When skill learned in one situation influences learning in a new situation, it is called:","options":["Transfer of learning","Plateau of learning","Forgetting curve","Extinction"],"answer":"A"},{"id":103,"section":"Teaching Aptitude","stem":"The most effective way to impart <strong>moral and value education</strong> in schools is through:","options":["Public shaming","Only lecturing on rules","Teacher role-modeling, mentoring, and reflective discussions","Skipping co-curricular activities"],"answer":"C"},{"id":104,"section":"Teaching Aptitude","stem":"Which teaching strategy encourages active participation in diverse classrooms?","options":["Interactive questioning","Group work","Self-directed projects","All of these"],"answer":"D"},{"id":105,"section":"Teaching Aptitude","stem":"<strong>Achievement tests</strong> are primarily used to:","options":["Measure how much content a student has learned after instruction","Replace classroom teaching","Check eyesight","Screen airline pilots"],"answer":"A"},{"id":106,"section":"Teaching Aptitude","stem":"Effective classroom communication should ideally be:","options":["Two-way and interactive","Vague and rushed","Strictly threatening","One-way only"],"answer":"A"},{"id":107,"section":"Teaching Aptitude","stem":"Training students in <strong>problem-solving</strong> primarily equips them to use:","options":["Shortcuts without understanding","Available resources and logical reasoning effectively","Guesswork only","Rote formulas blindly"],"answer":"B"},{"id":108,"section":"Teaching Aptitude","stem":"A school-age child who has persistent difficulty with <strong>reading fluency and decoding words</strong> despite normal intelligence may have:","options":["Myopia","Dyslexia","Arthritis","Asthma"],"answer":"B"},{"id":109,"section":"Teaching Aptitude","stem":"Which factor typically has the <strong>least</strong> direct influence on a student’s academic learning potential?","options":["Quality of instruction","Motivation","Gender","Fatigue &amp; health"],"answer":"C"},{"id":110,"section":"Teaching Aptitude","stem":"The single most important internal condition for successful classroom learning is:","options":["Number of holidays","Thickness of textbook","Classroom paint color","Readiness of the learner"],"answer":"D"},{"id":111,"section":"Teaching Aptitude","stem":"Students driven by <strong>mastery goals</strong> (vs. performance-only goals) tend to:","options":["Cheat to look smart","Treat mistakes as learning opportunities","Hide confusion from teachers","Avoid challenging tasks"],"answer":"B"},{"id":112,"section":"Teaching Aptitude","stem":"Riding a bicycle helping someone balance on a scooter is an example of:","options":["Negative transfer","Zero transfer","Retroactive inhibition","Positive transfer of learning"],"answer":"D"},{"id":113,"section":"Teaching Aptitude","stem":"In modern curriculum design, <strong>learning outcomes</strong> describe:","options":["Exam seating plans","How many chapters a teacher finished","Observable changes in what the learner knows and can do","The weight of the school bag"],"answer":"C"},{"id":114,"section":"Teaching Aptitude","stem":"A flat phase on a learning curve showing <strong>no apparent improvement</strong> despite practice is called a:","options":["Plateau of learning","Threshold","Peak","Spiral"],"answer":"A"},{"id":115,"section":"Teaching Aptitude","stem":"Which goal aligns most closely with <strong>Idealism</strong> in education?","options":["Self-realization and moral values","Eliminating ethics","Only factory job training","Physical strength alone"],"answer":"A"},{"id":116,"section":"Teaching Aptitude","stem":"Which educational philosophy emphasizes <strong>“no fixed aims or eternal values in advance”</strong> — learning adapts to experience?","options":["Perennialism","Pragmatism","Idealism","Scholasticism"],"answer":"B"},{"id":117,"section":"Teaching Aptitude","stem":"According to <strong>Herbert Spencer</strong>, the overarching aim of education is preparing learners for:","options":["Rote debate only","Complete living","Exam passing only","A single narrow trade"],"answer":"B"},{"id":118,"section":"Teaching Aptitude","stem":"The strongest method of <strong>character formation</strong> in young students is:","options":["Corporal punishment","Ignoring ethical dilemmas","Highlighting positive role models and rewarding virtuous behavior","Long monotonous sermons"],"answer":"C"},{"id":119,"section":"Teaching Aptitude","stem":"In a modern school, the primary constructive aim of <strong>corrective discipline</strong> is to:","options":["Reform behavior and build self-regulation","Display authority harshly","Take revenge","Humiliate the student"],"answer":"A"},{"id":120,"section":"Teaching Aptitude","stem":"Comprehensive evaluation in the teaching-learning process should examine:","options":["Learning aims","Content mastery","Teaching methods","All of these"],"answer":"D"},{"id":121,"section":"Teaching Aptitude","stem":"Education pursued alongside full-time work through open universities or evening classes is termed:","options":["Silent reading","Pre-schooling","Non-formal / Distance education","Formal primary schooling"],"answer":"C"},{"id":122,"section":"Teaching Aptitude","stem":"Which of the following is an <strong>active formal agency</strong> of education?","options":["Weather","Unregulated rumor mill","School / University","Road traffic"],"answer":"C"},{"id":123,"section":"Teaching Aptitude","stem":"Which function is <strong>NOT</strong> a core responsibility of a secular public school?","options":["Preparing citizens for future roles","Fostering social development","Imposing sectarian religious dogma","Preserving shared cultural heritage"],"answer":"C"},{"id":124,"section":"Teaching Aptitude","stem":"Under <strong>Sarva Shiksha Abhiyan (SSA)</strong>, ensuring no child with disability is turned away from school is called the:","options":["Selective entry policy","Fee-based policy","Zero rejection policy","Tracking policy"],"answer":"C"},{"id":125,"section":"Teaching Aptitude","stem":"Which apex national council oversees curriculum frameworks and school education research in India?","options":["ICMR","ISRO","NCERT","CSIR"],"answer":"C"},{"id":126,"section":"Teaching Aptitude","stem":"At the state level, which institution leads curriculum development and teacher training in India?","options":["DIET","SCERT","UGC","NAAC"],"answer":"B"},{"id":127,"section":"Teaching Aptitude","stem":"A school is called a <strong>“miniature society”</strong> because it:","options":["Transmits shared values, cooperation, rights, and duties","Charges tuition fees","Has brick walls","Operates only in winter"],"answer":"A"},{"id":128,"section":"Teaching Aptitude","stem":"Which of the following is <strong>NOT</strong> a learner-centred strategy?","options":["Dictating notes silently without questions","Peer tutoring","Collaborative projects","Guided inquiry"],"answer":"A"},{"id":129,"section":"Teaching Aptitude","stem":"Which of the following is <strong>NOT</strong> a hallmark of the teaching profession?","options":["Blind obedience to arbitrary bias","Lifelong professional growth","Commitment to learners","Empathy and fairness"],"answer":"A"},{"id":130,"section":"Teaching Aptitude","stem":"In a <strong>learner-centred classroom</strong>, the teacher acts primarily as a:","options":["Guide and facilitator","Dictator","Passive spectator","Strict clerk"],"answer":"A"},{"id":131,"section":"Teaching Aptitude","stem":"Learning is widely recognized as a continuous process from:","options":["Teenage to adulthood","Cradle to grave (birth to death)","Infancy to school","Childhood to college"],"answer":"B"},{"id":132,"section":"Teaching Aptitude","stem":"One of the biggest practical challenges for a teacher is:","options":["Keeping learning engaging and inclusive for diverse learners","Printing blank sheets","Closing the classroom door","Counting chalk sticks"],"answer":"A"},{"id":133,"section":"Teaching Aptitude","stem":"Which teaching aid best makes abstract <strong>geography / social science</strong> concepts concrete?","options":["Silence only","Audio-visual aids, maps &amp; models","Rote dictation","Extra homework"],"answer":"B"},{"id":134,"section":"Teaching Aptitude","stem":"Which domain of Bloom’s objectives (values, attitudes, empathy) is most often <strong>under-assessed</strong> by traditional written exams?","options":["Grammar spelling","Memory recall","Affective domain","Cognitive domain"],"answer":"C"},{"id":135,"section":"Teaching Aptitude","stem":"A good school curriculum should be:","options":["Dynamic and flexible","Creative and learner-friendly","Socially relevant","All of these"],"answer":"D"},{"id":136,"section":"Reasoning","stem":"5½ of 12 + 4⅓ of 18 = 0.5 × ?","options":["268","288","304","244"],"answer":"B"},{"id":137,"section":"Reasoning","stem":"3½ + 5¼ + 2¼ = ?","options":["12","10.5","11.5","11"],"answer":"D"},{"id":138,"section":"Reasoning","stem":"The sum of all natural numbers from <strong>51 to 100</strong> is:","options":["3775","3850","3650","3725"],"answer":"A"},{"id":139,"section":"Reasoning","stem":"If the sum of numbers from <strong>1 to 60</strong> = <em>x</em>, then <em>x</em> is:","options":["1860","1770","1800","1830"],"answer":"D"},{"id":140,"section":"Reasoning","stem":"4,  10,  18,  28,  ?,  54","options":["40","36","38","42"],"answer":"A"},{"id":141,"section":"Reasoning","stem":"3,  9,  27,  81,  ?,  729","options":["243","216","324","162"],"answer":"A"},{"id":142,"section":"Reasoning","stem":"Choose the option embedded in the given figure (no rotation):","options":["<svg height=\"44\" viewbox=\"0 0 100 100\" width=\"44\"><g transform=\"translate(0.0,0.0)\"><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"14\" x2=\"50\" y1=\"86\" y2=\"14\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"50\" x2=\"50\" y1=\"14\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"50\" x2=\"86\" y1=\"50\" y2=\"50\"></line></g></svg>","<svg height=\"44\" viewbox=\"0 0 100 100\" width=\"44\"><g transform=\"translate(0.0,0.0)\"><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"14\" x2=\"50\" y1=\"14\" y2=\"86\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"50\" x2=\"86\" y1=\"86\" y2=\"86\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"86\" x2=\"86\" y1=\"86\" y2=\"14\"></line></g></svg>","<svg height=\"44\" viewbox=\"0 0 100 100\" width=\"44\"><g transform=\"translate(0.0,23.0)\"><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"50\" x2=\"14\" y1=\"4\" y2=\"14\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"14\" x2=\"50\" y1=\"14\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"50\" x2=\"86\" y1=\"50\" y2=\"14\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"86\" x2=\"50\" y1=\"14\" y2=\"4\"></line></g></svg>","<svg height=\"44\" viewbox=\"0 0 100 100\" width=\"44\"><g transform=\"translate(0.0,0.0)\"><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"14\" x2=\"86\" y1=\"50\" y2=\"14\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"86\" x2=\"86\" y1=\"14\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"86\" x2=\"14\" y1=\"50\" y2=\"86\"></line></g></svg>"],"answer":"C","figure":"<div class=\"fig-c\"><svg height=\"72\" viewbox=\"0 0 100 100\" width=\"72\"><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"14\" x2=\"50\" y1=\"14\" y2=\"14\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"50\" x2=\"86\" y1=\"14\" y2=\"14\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"86\" x2=\"86\" y1=\"14\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"86\" x2=\"86\" y1=\"50\" y2=\"86\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"86\" x2=\"50\" y1=\"86\" y2=\"86\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"50\" x2=\"14\" y1=\"86\" y2=\"86\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"14\" x2=\"14\" y1=\"86\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"14\" x2=\"14\" y1=\"50\" y2=\"14\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"50\" x2=\"50\" y1=\"14\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"50\" x2=\"50\" y1=\"50\" y2=\"86\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"14\" x2=\"50\" y1=\"50\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"50\" x2=\"86\" y1=\"50\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"14\" x2=\"50\" y1=\"14\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"50\" x2=\"86\" y1=\"50\" y2=\"86\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"50\" x2=\"14\" y1=\"4\" y2=\"14\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"50\" x2=\"86\" y1=\"4\" y2=\"14\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"86\" x2=\"50\" y1=\"14\" y2=\"50\"></line></svg></div>","optsSvg":true},{"id":143,"section":"Reasoning","stem":"Choose the option embedded in the given figure (no rotation):","options":["<svg height=\"44\" viewbox=\"0 0 100 100\" width=\"44\"><g transform=\"translate(0.0,0.0)\"><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"15\" x2=\"85\" y1=\"85\" y2=\"15\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"85\" x2=\"50\" y1=\"15\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"50\" x2=\"85\" y1=\"50\" y2=\"85\"></line></g></svg>","<svg height=\"44\" viewbox=\"0 0 100 100\" width=\"44\"><g transform=\"translate(17.5,-17.5)\"><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"32\" x2=\"15\" y1=\"68\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"15\" x2=\"15\" y1=\"50\" y2=\"85\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"15\" x2=\"50\" y1=\"85\" y2=\"85\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"50\" x2=\"32\" y1=\"85\" y2=\"68\"></line></g></svg>","<svg height=\"44\" viewbox=\"0 0 100 100\" width=\"44\"><g transform=\"translate(0.0,0.0)\"><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"15\" x2=\"50\" y1=\"15\" y2=\"85\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"50\" x2=\"85\" y1=\"85\" y2=\"85\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"85\" x2=\"50\" y1=\"85\" y2=\"50\"></line></g></svg>","<svg height=\"44\" viewbox=\"0 0 100 100\" width=\"44\"><g transform=\"translate(0.0,0.0)\"><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"85\" x2=\"15\" y1=\"15\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"15\" x2=\"15\" y1=\"50\" y2=\"85\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.5\" x1=\"15\" x2=\"50\" y1=\"85\" y2=\"50\"></line></g></svg>"],"answer":"B","figure":"<div class=\"fig-c\"><svg height=\"72\" viewbox=\"0 0 100 100\" width=\"72\"><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"15\" x2=\"50\" y1=\"15\" y2=\"15\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"50\" x2=\"85\" y1=\"15\" y2=\"15\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"85\" x2=\"85\" y1=\"15\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"85\" x2=\"85\" y1=\"50\" y2=\"85\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"85\" x2=\"50\" y1=\"85\" y2=\"85\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"50\" x2=\"15\" y1=\"85\" y2=\"85\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"15\" x2=\"15\" y1=\"85\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"15\" x2=\"15\" y1=\"50\" y2=\"15\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"50\" x2=\"50\" y1=\"15\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"50\" x2=\"50\" y1=\"50\" y2=\"85\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"15\" x2=\"50\" y1=\"50\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"50\" x2=\"85\" y1=\"50\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"15\" x2=\"85\" y1=\"15\" y2=\"15\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"15\" x2=\"50\" y1=\"15\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"85\" x2=\"50\" y1=\"15\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"32\" x2=\"15\" y1=\"68\" y2=\"85\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"32\" x2=\"50\" y1=\"68\" y2=\"85\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"32\" x2=\"15\" y1=\"68\" y2=\"50\"></line><line stroke=\"#111827\" stroke-linecap=\"round\" stroke-width=\"2.0\" x1=\"32\" x2=\"50\" y1=\"68\" y2=\"50\"></line></svg></div>","optsSvg":true},{"id":144,"section":"Reasoning","stem":"225,  196,  169,  144,  120,  100","options":["100","169","120","144"],"answer":"C"},{"id":145,"section":"Reasoning","stem":"121,  242,  363,  456,  594,  682","options":["363","594","242","456"],"answer":"D"},{"id":146,"section":"Reasoning","stem":"Complete the missing quadrant (?):","options":["<svg height=\"48\" viewbox=\"0 0 100 100\" width=\"48\"><rect fill=\"#fff\" height=\"88\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"88\" x=\"6\" y=\"6\"></rect><line stroke=\"#111827\" stroke-width=\"2.5\" x1=\"10\" x2=\"90\" y1=\"10\" y2=\"90\"></line><path d=\"M 10 55 A 45 45 0 0 0 55 10\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2.4\"></path></svg>","<svg height=\"48\" viewbox=\"0 0 100 100\" width=\"48\"><rect fill=\"#fff\" height=\"88\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"88\" x=\"6\" y=\"6\"></rect><line stroke=\"#111827\" stroke-width=\"2.5\" x1=\"10\" x2=\"90\" y1=\"90\" y2=\"10\"></line><path d=\"M 10 55 A 45 45 0 0 0 55 10\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2.4\"></path></svg>","<svg height=\"48\" viewbox=\"0 0 100 100\" width=\"48\"><rect fill=\"#fff\" height=\"88\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"88\" x=\"6\" y=\"6\"></rect><line stroke=\"#111827\" stroke-width=\"2.5\" x1=\"10\" x2=\"90\" y1=\"90\" y2=\"10\"></line><path d=\"M 45 90 A 45 45 0 0 1 90 45\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2.4\"></path></svg>","<svg height=\"48\" viewbox=\"0 0 100 100\" width=\"48\"><rect fill=\"#fff\" height=\"88\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"88\" x=\"6\" y=\"6\"></rect><line stroke=\"#111827\" stroke-width=\"2.5\" x1=\"10\" x2=\"90\" y1=\"10\" y2=\"90\"></line><line stroke=\"#111827\" stroke-width=\"2.2\" x1=\"50\" x2=\"50\" y1=\"10\" y2=\"90\"></line></svg>"],"answer":"B","figure":"<div class=\"fig-c\"><svg height=\"76\" viewbox=\"0 0 100 100\" width=\"76\">\n<rect fill=\"#fff\" height=\"88\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"88\" x=\"6\" y=\"6\"></rect>\n<line stroke=\"#111827\" stroke-width=\"1.8\" x1=\"50\" x2=\"50\" y1=\"6\" y2=\"94\"></line>\n<line stroke=\"#111827\" stroke-width=\"1.8\" x1=\"6\" x2=\"94\" y1=\"50\" y2=\"50\"></line>\n<line stroke=\"#111827\" stroke-width=\"2.2\" x1=\"6\" x2=\"50\" y1=\"50\" y2=\"6\"></line>\n<line stroke=\"#111827\" stroke-width=\"2.2\" x1=\"50\" x2=\"94\" y1=\"6\" y2=\"50\"></line>\n<line stroke=\"#111827\" stroke-width=\"2.2\" x1=\"6\" x2=\"50\" y1=\"50\" y2=\"94\"></line>\n<circle cx=\"50\" cy=\"50\" fill=\"none\" r=\"22\" stroke=\"#111827\" stroke-dasharray=\"103,35\" stroke-width=\"2\"></circle>\n<rect fill=\"#f4f7fb\" height=\"42\" width=\"42\" x=\"51\" y=\"51\"></rect>\n<text fill=\"#1a2c47\" font-family=\"Inter, sans-serif\" font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\" x=\"72\" y=\"79\">?</text>\n</svg></div>","optsSvg":true},{"id":147,"section":"Reasoning","stem":"Complete the missing quadrant (?):","options":["<svg height=\"48\" viewbox=\"0 0 100 100\" width=\"48\"><rect fill=\"#fff\" height=\"88\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"88\" x=\"6\" y=\"6\"></rect><line stroke=\"#111827\" stroke-width=\"2.4\" x1=\"10\" x2=\"90\" y1=\"90\" y2=\"10\"></line><circle cx=\"50\" cy=\"50\" fill=\"#111827\" r=\"14\"></circle></svg>","<svg height=\"48\" viewbox=\"0 0 100 100\" width=\"48\"><rect fill=\"#fff\" height=\"88\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"88\" x=\"6\" y=\"6\"></rect><line stroke=\"#111827\" stroke-width=\"2.4\" x1=\"10\" x2=\"90\" y1=\"10\" y2=\"90\"></line><circle cx=\"50\" cy=\"50\" fill=\"none\" r=\"14\" stroke=\"#111827\" stroke-width=\"2.6\"></circle></svg>","<svg height=\"48\" viewbox=\"0 0 100 100\" width=\"48\"><rect fill=\"#fff\" height=\"88\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"88\" x=\"6\" y=\"6\"></rect><line stroke=\"#111827\" stroke-width=\"2.4\" x1=\"50\" x2=\"50\" y1=\"10\" y2=\"90\"></line><circle cx=\"50\" cy=\"50\" fill=\"#111827\" r=\"14\"></circle></svg>","<svg height=\"48\" viewbox=\"0 0 100 100\" width=\"48\"><rect fill=\"#fff\" height=\"88\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"88\" x=\"6\" y=\"6\"></rect><line stroke=\"#111827\" stroke-width=\"2.4\" x1=\"10\" x2=\"90\" y1=\"10\" y2=\"90\"></line><circle cx=\"50\" cy=\"50\" fill=\"#111827\" r=\"14\"></circle></svg>"],"answer":"D","figure":"<div class=\"fig-c\"><svg height=\"76\" viewbox=\"0 0 100 100\" width=\"76\">\n<rect fill=\"#fff\" height=\"88\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"88\" x=\"6\" y=\"6\"></rect>\n<line stroke=\"#111827\" stroke-width=\"1.8\" x1=\"50\" x2=\"50\" y1=\"6\" y2=\"94\"></line>\n<line stroke=\"#111827\" stroke-width=\"1.8\" x1=\"6\" x2=\"94\" y1=\"50\" y2=\"50\"></line>\n<circle cx=\"28\" cy=\"28\" fill=\"#111827\" r=\"8\"></circle><line stroke=\"#111827\" stroke-width=\"2\" x1=\"6\" x2=\"50\" y1=\"6\" y2=\"50\"></line>\n<circle cx=\"72\" cy=\"28\" fill=\"#111827\" r=\"8\"></circle><line stroke=\"#111827\" stroke-width=\"2\" x1=\"94\" x2=\"50\" y1=\"6\" y2=\"50\"></line>\n<circle cx=\"28\" cy=\"72\" fill=\"#111827\" r=\"8\"></circle><line stroke=\"#111827\" stroke-width=\"2\" x1=\"6\" x2=\"50\" y1=\"94\" y2=\"50\"></line>\n<rect fill=\"#f4f7fb\" height=\"42\" width=\"42\" x=\"51\" y=\"51\"></rect>\n<text fill=\"#1a2c47\" font-family=\"Inter, sans-serif\" font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\" x=\"72\" y=\"79\">?</text>\n</svg></div>","optsSvg":true},{"id":148,"section":"Reasoning","stem":"<strong>Statements:</strong> All rivers are clean. All lakes are rivers.<br/><strong>Conclusions:</strong> I. All lakes are clean.   II. Some clean bodies are lakes.","options":["Only II follows","Neither follows","Only I follows","Both I &amp; II follow"],"answer":"D"},{"id":149,"section":"Reasoning","stem":"<strong>Statements:</strong> No cat is a dog. No dog is a goat.<br/><strong>Conclusions:</strong> I. No cat is a goat.   II. All goats are cats.","options":["Neither follows","Only II follows","Only I follows","Both follow"],"answer":"A"},{"id":150,"section":"Reasoning","stem":"Which figure is the odd one out?","options":["A","B","C","D"],"answer":"D","figure":"<div class=\"srow5\"><div class=\"scell\"><svg height=\"44\" viewbox=\"0 0 100 100\" width=\"44\"><rect fill=\"#fff\" height=\"92\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"92\" x=\"4\" y=\"4\"></rect><g transform=\"rotate(0 50 50)\"><g><path d=\"M 24 72 L 24 26 L 74 26\" fill=\"none\" stroke=\"#111827\" stroke-width=\"4.2\"></path><polyline fill=\"none\" points=\"58,13 76,26 58,39\" stroke=\"#111827\" stroke-width=\"3.8\"></polyline><circle cx=\"24\" cy=\"72\" fill=\"#111827\" r=\"7\"></circle></g></g></svg><span>A</span></div><div class=\"scell\"><svg height=\"44\" viewbox=\"0 0 100 100\" width=\"44\"><rect fill=\"#fff\" height=\"92\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"92\" x=\"4\" y=\"4\"></rect><g transform=\"rotate(90 50 50)\"><g><path d=\"M 24 72 L 24 26 L 74 26\" fill=\"none\" stroke=\"#111827\" stroke-width=\"4.2\"></path><polyline fill=\"none\" points=\"58,13 76,26 58,39\" stroke=\"#111827\" stroke-width=\"3.8\"></polyline><circle cx=\"24\" cy=\"72\" fill=\"#111827\" r=\"7\"></circle></g></g></svg><span>B</span></div><div class=\"scell\"><svg height=\"44\" viewbox=\"0 0 100 100\" width=\"44\"><rect fill=\"#fff\" height=\"92\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"92\" x=\"4\" y=\"4\"></rect><g transform=\"rotate(180 50 50)\"><g><path d=\"M 24 72 L 24 26 L 74 26\" fill=\"none\" stroke=\"#111827\" stroke-width=\"4.2\"></path><polyline fill=\"none\" points=\"58,13 76,26 58,39\" stroke=\"#111827\" stroke-width=\"3.8\"></polyline><circle cx=\"24\" cy=\"72\" fill=\"#111827\" r=\"7\"></circle></g></g></svg><span>C</span></div><div class=\"scell\"><svg height=\"44\" viewbox=\"0 0 100 100\" width=\"44\"><rect fill=\"#fff\" height=\"92\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"92\" x=\"4\" y=\"4\"></rect><g transform=\"rotate(0 50 50)\"><g transform=\"translate(100,0) scale(-1,1)\"><path d=\"M 24 72 L 24 26 L 74 26\" fill=\"none\" stroke=\"#111827\" stroke-width=\"4.2\"></path><polyline fill=\"none\" points=\"58,13 76,26 58,39\" stroke=\"#111827\" stroke-width=\"3.8\"></polyline><circle cx=\"24\" cy=\"72\" fill=\"#111827\" r=\"7\"></circle></g></g></svg><span>D</span></div><div class=\"scell\"><svg height=\"44\" viewbox=\"0 0 100 100\" width=\"44\"><rect fill=\"#fff\" height=\"92\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"92\" x=\"4\" y=\"4\"></rect><g transform=\"rotate(270 50 50)\"><g><path d=\"M 24 72 L 24 26 L 74 26\" fill=\"none\" stroke=\"#111827\" stroke-width=\"4.2\"></path><polyline fill=\"none\" points=\"58,13 76,26 58,39\" stroke=\"#111827\" stroke-width=\"3.8\"></polyline><circle cx=\"24\" cy=\"72\" fill=\"#111827\" r=\"7\"></circle></g></g></svg><span>E</span></div></div>"},{"id":151,"section":"Reasoning","stem":"Which figure is the odd one out?","options":["B","C","D","E"],"answer":"C","figure":"<div class=\"srow5\"><div class=\"scell\"><svg height=\"44\" viewbox=\"0 0 100 100\" width=\"44\"><rect fill=\"#fff\" height=\"88\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"88\" x=\"6\" y=\"6\"></rect><polygon fill=\"#1a2c47\" points=\"6,6 50,6 6,50\"></polygon></svg><span>A</span></div><div class=\"scell\"><svg height=\"44\" viewbox=\"0 0 100 100\" width=\"44\"><rect fill=\"#fff\" height=\"88\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"88\" x=\"6\" y=\"6\"></rect><polygon fill=\"#1a2c47\" points=\"94,6 50,6 94,50\"></polygon></svg><span>B</span></div><div class=\"scell\"><svg height=\"44\" viewbox=\"0 0 100 100\" width=\"44\"><rect fill=\"#fff\" height=\"88\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"88\" x=\"6\" y=\"6\"></rect><polygon fill=\"#1a2c47\" points=\"94,94 50,94 94,50\"></polygon></svg><span>C</span></div><div class=\"scell\"><svg height=\"44\" viewbox=\"0 0 100 100\" width=\"44\"><rect fill=\"#fff\" height=\"88\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"88\" x=\"6\" y=\"6\"></rect><polygon fill=\"#1a2c47\" points=\"6,6 50,6 6,50\"></polygon><polygon fill=\"#1a2c47\" points=\"94,94 50,94 94,50\"></polygon></svg><span>D</span></div><div class=\"scell\"><svg height=\"44\" viewbox=\"0 0 100 100\" width=\"44\"><rect fill=\"#fff\" height=\"88\" stroke=\"#111827\" stroke-width=\"2.4\" width=\"88\" x=\"6\" y=\"6\"></rect><polygon fill=\"#1a2c47\" points=\"6,94 50,94 6,50\"></polygon></svg><span>E</span></div></div>"},{"id":152,"section":"Reasoning","stem":"If <strong>SILVER</strong> is coded as <strong>ISVLRE</strong>, how is <strong>GARDEN</strong> coded?","options":["AGREND","GADERN","AGDRNE","AGERND"],"answer":"C"},{"id":153,"section":"Reasoning","stem":"If <strong>LOGIC</strong> is coded as <strong>MPHJD</strong>, how is <strong>STONE</strong> coded?","options":["TUNOF","TUPOF","TVPOF","TUPNF"],"answer":"B"},{"id":154,"section":"Reasoning","stem":"If <strong>TIGER</strong> is coded as <strong>QDFHS</strong>, how is <strong>MOUSE</strong> coded?","options":["ERTNL","CQTMK","DRTNL","DRSNL"],"answer":"C"},{"id":155,"section":"Reasoning","stem":"Find the missing number (?):","options":["18","20","22","24"],"answer":"B","figure":"<div class=\"yrow\"><svg height=\"70\" viewbox=\"0 0 100 104\" width=\"68\"><rect fill=\"#f8fafc\" height=\"58\" rx=\"4\" stroke=\"#111827\" stroke-width=\"2.2\" width=\"80\" x=\"10\" y=\"10\"></rect><line stroke=\"#111827\" stroke-width=\"1.6\" x1=\"50\" x2=\"50\" y1=\"10\" y2=\"68\"></line><line stroke=\"#111827\" stroke-width=\"1.6\" x1=\"10\" x2=\"90\" y1=\"39\" y2=\"39\"></line><text font-family=\"Inter,sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" x=\"30\" y=\"30\">5</text><text font-family=\"Inter,sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" x=\"70\" y=\"30\">4</text><text font-family=\"Inter,sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" x=\"30\" y=\"59\">3</text><text font-family=\"Inter,sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" x=\"70\" y=\"59\">2</text><circle cx=\"50\" cy=\"86\" fill=\"#fff\" r=\"14\" stroke=\"#111827\" stroke-width=\"2.2\"></circle><text font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"800\" text-anchor=\"middle\" x=\"50\" y=\"91\">15</text></svg><svg height=\"70\" viewbox=\"0 0 100 104\" width=\"68\"><rect fill=\"#f8fafc\" height=\"58\" rx=\"4\" stroke=\"#111827\" stroke-width=\"2.2\" width=\"80\" x=\"10\" y=\"10\"></rect><line stroke=\"#111827\" stroke-width=\"1.6\" x1=\"50\" x2=\"50\" y1=\"10\" y2=\"68\"></line><line stroke=\"#111827\" stroke-width=\"1.6\" x1=\"10\" x2=\"90\" y1=\"39\" y2=\"39\"></line><text font-family=\"Inter,sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" x=\"30\" y=\"30\">6</text><text font-family=\"Inter,sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" x=\"70\" y=\"30\">5</text><text font-family=\"Inter,sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" x=\"30\" y=\"59\">4</text><text font-family=\"Inter,sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" x=\"70\" y=\"59\">6</text><circle cx=\"50\" cy=\"86\" fill=\"#fff\" r=\"14\" stroke=\"#111827\" stroke-width=\"2.2\"></circle><text font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"800\" text-anchor=\"middle\" x=\"50\" y=\"91\">20</text></svg><svg height=\"70\" viewbox=\"0 0 100 104\" width=\"68\"><rect fill=\"#f8fafc\" height=\"58\" rx=\"4\" stroke=\"#111827\" stroke-width=\"2.2\" width=\"80\" x=\"10\" y=\"10\"></rect><line stroke=\"#111827\" stroke-width=\"1.6\" x1=\"50\" x2=\"50\" y1=\"10\" y2=\"68\"></line><line stroke=\"#111827\" stroke-width=\"1.6\" x1=\"10\" x2=\"90\" y1=\"39\" y2=\"39\"></line><text font-family=\"Inter,sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" x=\"30\" y=\"30\">7</text><text font-family=\"Inter,sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" x=\"70\" y=\"30\">4</text><text font-family=\"Inter,sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" x=\"30\" y=\"59\">5</text><text font-family=\"Inter,sans-serif\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" x=\"70\" y=\"59\">3</text><circle cx=\"50\" cy=\"86\" fill=\"#fff\" r=\"14\" stroke=\"#111827\" stroke-width=\"2.2\"></circle><text font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"800\" text-anchor=\"middle\" x=\"50\" y=\"91\">?</text></svg></div>"},{"id":156,"section":"Reasoning","stem":"Find the missing number (?):","options":["32","34","36","38"],"answer":"B","figure":"<div class=\"yrow\"><svg height=\"68\" viewbox=\"0 0 100 94\" width=\"70\"><polygon fill=\"#f8fafc\" points=\"50,8 10,82 90,82\" stroke=\"#111827\" stroke-linejoin=\"round\" stroke-width=\"2.4\"></polygon><text font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"700\" x=\"12\" y=\"28\">6</text><text font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"700\" x=\"78\" y=\"28\">4</text><text font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"50\" y=\"92\">5</text><text fill=\"#1a2c47\" font-family=\"Inter,sans-serif\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" x=\"50\" y=\"62\">29</text></svg><svg height=\"68\" viewbox=\"0 0 100 94\" width=\"70\"><polygon fill=\"#f8fafc\" points=\"50,8 10,82 90,82\" stroke=\"#111827\" stroke-linejoin=\"round\" stroke-width=\"2.4\"></polygon><text font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"700\" x=\"12\" y=\"28\">7</text><text font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"700\" x=\"78\" y=\"28\">3</text><text font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"50\" y=\"92\">8</text><text fill=\"#1a2c47\" font-family=\"Inter,sans-serif\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" x=\"50\" y=\"62\">29</text></svg><svg height=\"68\" viewbox=\"0 0 100 94\" width=\"70\"><polygon fill=\"#f8fafc\" points=\"50,8 10,82 90,82\" stroke=\"#111827\" stroke-linejoin=\"round\" stroke-width=\"2.4\"></polygon><text font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"700\" x=\"12\" y=\"28\">5</text><text font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"700\" x=\"78\" y=\"28\">6</text><text font-family=\"Inter,sans-serif\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" x=\"50\" y=\"92\">4</text><text fill=\"#1a2c47\" font-family=\"Inter,sans-serif\" font-size=\"16\" font-weight=\"800\" text-anchor=\"middle\" x=\"50\" y=\"62\">?</text></svg></div>"},{"id":157,"section":"Reasoning","stem":"Arun said, “That girl is the wife of the grandson of my mother.” How is Arun related to her?","options":["Father-in-law","Grandfather","Uncle","Husband"],"answer":"A"},{"id":158,"section":"Reasoning","stem":"A is B’s sister. C is B’s mother. D is C’s father. E is D’s mother. How is <strong>A</strong> related to <strong>D</strong>?","options":["Granddaughter","Grandmother","Mother","Daughter"],"answer":"A"},{"id":159,"section":"Reasoning","stem":"If K = ×, B = ÷, T = −, M = +, evaluate: <strong>36 B 6 T 4 M 5 K 2</strong>","options":["14","16","12","10"],"answer":"C"},{"id":160,"section":"Reasoning","stem":"If ‘×’ means subtraction, ‘+’ means multiplication, and ‘−’ means addition, find: <strong>15 + (4 × 2) − 6</strong>","options":["32","40","30","36"],"answer":"D"},{"id":161,"section":"Reasoning","stem":"If ‘+’=÷, ‘−’=×, ‘×’=−, ‘÷’=+, which equation is correct?","options":["24 + 6 − 2 × 3 ÷ 4 = 12","24 ÷ 4 + 2 − 3 × 5 = 18","24 + 4 − 3 × 5 ÷ 2 = 15","24 − 2 + 4 × 3 ÷ 1 = 20"],"answer":"C"},{"id":162,"section":"Reasoning","stem":"Best Venn diagram for: <strong>Mercury, Zinc, Metals</strong>?","options":["<svg height=\"40\" viewbox=\"0 0 120 75\" width=\"58\"><circle cx=\"24\" cy=\"38\" fill=\"none\" r=\"17\" stroke=\"#111827\" stroke-width=\"2.3\"></circle><circle cx=\"60\" cy=\"38\" fill=\"none\" r=\"17\" stroke=\"#111827\" stroke-width=\"2.3\"></circle><circle cx=\"96\" cy=\"38\" fill=\"none\" r=\"17\" stroke=\"#111827\" stroke-width=\"2.3\"></circle></svg>","<svg height=\"44\" viewbox=\"0 0 110 80\" width=\"58\"><circle cx=\"55\" cy=\"40\" fill=\"none\" r=\"32\" stroke=\"#111827\" stroke-width=\"2.3\"></circle><circle cx=\"39\" cy=\"40\" fill=\"none\" r=\"13\" stroke=\"#111827\" stroke-width=\"2.3\"></circle><circle cx=\"71\" cy=\"40\" fill=\"none\" r=\"13\" stroke=\"#111827\" stroke-width=\"2.3\"></circle></svg>","<svg height=\"44\" viewbox=\"0 0 100 80\" width=\"58\"><circle cx=\"50\" cy=\"28\" fill=\"none\" r=\"20\" stroke=\"#111827\" stroke-width=\"2.3\"></circle><circle cx=\"35\" cy=\"52\" fill=\"none\" r=\"20\" stroke=\"#111827\" stroke-width=\"2.3\"></circle><circle cx=\"65\" cy=\"52\" fill=\"none\" r=\"20\" stroke=\"#111827\" stroke-width=\"2.3\"></circle></svg>","<svg height=\"44\" viewbox=\"0 0 100 80\" width=\"58\"><circle cx=\"50\" cy=\"40\" fill=\"none\" r=\"30\" stroke=\"#111827\" stroke-width=\"2.3\"></circle><circle cx=\"50\" cy=\"40\" fill=\"none\" r=\"20\" stroke=\"#111827\" stroke-width=\"2.3\"></circle><circle cx=\"50\" cy=\"40\" fill=\"none\" r=\"10\" stroke=\"#111827\" stroke-width=\"2.3\"></circle></svg>"],"answer":"B","optsSvg":true},{"id":163,"section":"Reasoning","stem":"Best Venn diagram for: <strong>Profit, Dividend, Bonus</strong>?","options":["<svg height=\"40\" viewbox=\"0 0 120 75\" width=\"58\"><circle cx=\"24\" cy=\"38\" fill=\"none\" r=\"17\" stroke=\"#111827\" stroke-width=\"2.3\"></circle><circle cx=\"60\" cy=\"38\" fill=\"none\" r=\"17\" stroke=\"#111827\" stroke-width=\"2.3\"></circle><circle cx=\"96\" cy=\"38\" fill=\"none\" r=\"17\" stroke=\"#111827\" stroke-width=\"2.3\"></circle></svg>","<svg height=\"44\" viewbox=\"0 0 100 80\" width=\"58\"><circle cx=\"50\" cy=\"28\" fill=\"none\" r=\"20\" stroke=\"#111827\" stroke-width=\"2.3\"></circle><circle cx=\"35\" cy=\"52\" fill=\"none\" r=\"20\" stroke=\"#111827\" stroke-width=\"2.3\"></circle><circle cx=\"65\" cy=\"52\" fill=\"none\" r=\"20\" stroke=\"#111827\" stroke-width=\"2.3\"></circle></svg>","<svg height=\"44\" viewbox=\"0 0 110 80\" width=\"58\"><circle cx=\"55\" cy=\"40\" fill=\"none\" r=\"32\" stroke=\"#111827\" stroke-width=\"2.3\"></circle><circle cx=\"39\" cy=\"40\" fill=\"none\" r=\"13\" stroke=\"#111827\" stroke-width=\"2.3\"></circle><circle cx=\"71\" cy=\"40\" fill=\"none\" r=\"13\" stroke=\"#111827\" stroke-width=\"2.3\"></circle></svg>","<svg height=\"44\" viewbox=\"0 0 100 80\" width=\"58\"><circle cx=\"50\" cy=\"40\" fill=\"none\" r=\"30\" stroke=\"#111827\" stroke-width=\"2.3\"></circle><circle cx=\"50\" cy=\"40\" fill=\"none\" r=\"20\" stroke=\"#111827\" stroke-width=\"2.3\"></circle><circle cx=\"50\" cy=\"40\" fill=\"none\" r=\"10\" stroke=\"#111827\" stroke-width=\"2.3\"></circle></svg>"],"answer":"C","optsSvg":true},{"id":164,"section":"Reasoning","stem":"The area of a circle is <strong>154 cm²</strong>. What is its circumference? (Use π = 22/7)","options":["66 cm","22 cm","44 cm","88 cm"],"answer":"C"},{"id":165,"section":"Reasoning","stem":"The total surface area of a cube of side <strong>10 cm</strong> is:","options":["500 cm²","400 cm²","600 cm²","1000 cm²"],"answer":"C"},{"id":166,"section":"Reasoning","stem":"Sita sits East of Reeta, but not North of Maria. Maria sits West of Roopa. Roopa’s seat is in which direction relative to Reeta (assuming same line East-West)?","options":["Data inadequate","East","West","North-west"],"answer":"B"},{"id":167,"section":"Reasoning","stem":"Five friends P, Q, R, S, T sit on a bench facing North. T is at the left end, S is at the right end, Q is 2nd from the right, and P sits between R and Q. Who sits in the <strong>middle</strong>?","options":["P","R","S","Q"],"answer":"A"},{"id":168,"section":"Reasoning","stem":"Seven friends sit around a circle facing the centre. Exact adjacent order of two pairs is not specified. What is the position of S?","options":["Opposite R","Immediate left of W","2nd right of T","Data inadequate"],"answer":"D"},{"id":169,"section":"Reasoning","stem":"<strong>Statement:</strong> “We must prepare for any contingency and finish the syllabus on schedule,” the Dean tells professors.<br/><strong>Assumptions:</strong> I. Professors are responsible for completing the syllabus.   II. A serious contingency may occur.","options":["Neither implicit","Only II implicit","Only I implicit","Both I &amp; II implicit"],"answer":"D"},{"id":170,"section":"Reasoning","stem":"<strong>Statement:</strong> Students who read daily generally write stronger essays.<br/><strong>Assumptions:</strong> I. Non-readers can never write essays.   II. Daily reading helps improve writing skill.","options":["Neither implicit","Both implicit","Only II implicit","Only I implicit"],"answer":"C"},{"id":171,"section":"Reasoning","stem":"Hitesh faces <strong>East</strong>. He turns 135° clockwise and then 180° anti-clockwise. Which direction is he facing now?","options":["North-East","South-East","South-West","North-West"],"answer":"A"},{"id":172,"section":"Reasoning","stem":"Town A is West of Town B. Town C is North of Town A. Town E is West of Town C. In which direction is <strong>Town E from Town B</strong>?","options":["South-West","South-East","North-West","North-East"],"answer":"C"},{"id":173,"section":"Reasoning","stem":"Facing North, Rohit walks 10 m, turns left and walks 10 m, then turns left and walks 10 m. Which direction is he from his starting point?","options":["North","West","East","South"],"answer":"B"},{"id":174,"section":"Reasoning","stem":"A father is <strong>3 times</strong> as old as his son. Six years ago, he was <strong>5 times</strong> as old as his son. What is the father’s present age?","options":["30 years","48 years","36 years","42 years"],"answer":"C"},{"id":175,"section":"Reasoning","stem":"Present ages of A and B are in the ratio <strong>5 : 6</strong>. After 8 years, the ratio becomes <strong>7 : 8</strong>. If C is 10 years older than A, what is C’s present age?","options":["34 years","26 years","30 years","28 years"],"answer":"C"},{"id":176,"section":"Reasoning","stem":"AD,  EH,  IL,  MP,  ?","options":["PS","QT","RU","SV"],"answer":"B"},{"id":177,"section":"Reasoning","stem":"AZ,  BY,  CX,  DW,  ?","options":["EV","FV","EU","EW"],"answer":"A"},{"id":178,"section":"Reasoning","stem":"A,  E,  I,  ?,  U","options":["O","M","L","P"],"answer":"A"},{"id":179,"section":"Reasoning","stem":"Paris : France :: Tokyo : ?","options":["Japan","Thailand","China","Korea"],"answer":"A"},{"id":180,"section":"Reasoning","stem":"Insects : Entomology :: Birds : ?","options":["Zoology","Ornithology","Pathology","Ecology"],"answer":"B"}];
+
+// ==================== STATE ====================
+const state = {
+  loadedTestId: "starter_2023_180",
+  loadedTitle: STARTER_TITLE,
+  loadedQuestions: STARTER_QUESTIONS,
+  activeQuestions: [],
+  activeTitle: "",
+  activeMode: "full",
+  negMark: true,
+  currentIndex: 0,
+  secFilter: "All",
+  responses: {},     // qIndex -> 'A'|'B'|'C'|'D'
+  marked: new Set(), // qIndex set
+  visited: new Set(),// qIndex set
+  totalSeconds: 180 * 60,
+  remainingSeconds: 180 * 60,
+  paused: false,
+  timerId: null,
+  startedAt: null,
+  lastResult: null,
+  revFilter: "wrong",
+  chartInstance: null,
+  pendingUpload: null
+};
+
+const STORAGE_KEY = "jkbopee_cbt_history_v1";
+const LIBRARY_KEY = "jkbopee_cbt_library_v1";
+const NAME_KEY = "jkbopee_cbt_name_v2";
+
+function getLibrary() {
+  const custom = safeGet(LIBRARY_KEY, []);
+  const starter = {
+    id: "starter_2023_180",
+    title: STARTER_TITLE,
+    addedDate: "Built-in",
+    builtin: true,
+    questions: STARTER_QUESTIONS
+  };
+  return [starter, ...custom.filter(t => t && t.id && t.id !== "starter_2023_180" && Array.isArray(t.questions))];
+}
+
+function saveTestToLibrary(title, questions, sourceLabel = "Uploaded") {
+  const custom = safeGet(LIBRARY_KEY, []);
+  const id = "test_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+  const entry = {
+    id,
+    title,
+    addedDate: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+    source: sourceLabel,
+    questions
+  };
+  custom.unshift(entry);
+  // Keep up to 30 saved tests so localStorage stays healthy
+  safeSet(LIBRARY_KEY, custom.slice(0, 30));
+  return id;
+}
+
+function deleteTestFromLibrary(testId) {
+  const custom = safeGet(LIBRARY_KEY, []).filter(t => t.id !== testId);
+  safeSet(LIBRARY_KEY, custom);
+  if (state.loadedTestId === testId) {
+    state.loadedTestId = "starter_2023_180";
+    state.loadedTitle = STARTER_TITLE;
+    state.loadedQuestions = STARTER_QUESTIONS;
+  }
+}
+
+function safeGet(k, fallback) {
+  try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+}
+function safeSet(k, v) {
+  try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+}
+
+// Configure pdf.js worker
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+
+// ==================== HELPERS ====================
+function showToast(msg, isErr = false) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.className = `fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-xl shadow-xl text-sm font-medium text-white border flex items-center gap-2 ${
+    isErr ? "bg-rose-700 border-rose-500" : "bg-slate-900 border-slate-700"
+  }`;
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.add("hidden"), 3400);
+}
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+}
+
+function switchView(name) {
+  ["viewHome", "viewExam", "viewResults", "viewHistory", "viewAdmin"].forEach(id => {
+    document.getElementById(id).classList.toggle("hidden", id !== name);
+  });
+  const inExam = name === "viewExam";
+  document.getElementById("examHeaderControls").classList.toggle("hidden", !inExam);
+  document.getElementById("examHeaderControls").classList.toggle("flex", inExam);
+  document.getElementById("homeHeaderControls").classList.toggle("hidden", inExam);
+  const btw = document.getElementById("brandTextWrap");
+  if (btw) {
+    btw.classList.toggle("hidden", inExam);
+    btw.classList.toggle("sm:block", inExam);
+  }
+  if (window.lucide) lucide.createIcons();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ==================== HOME RENDERING ====================
+function renderHome() {
+  const savedName = safeGet(NAME_KEY, "Vaani");
+  document.getElementById("studentNameInput").value = savedName || "Vaani";
+
+  // Day-of-week schedule badge
+  const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const todayIdx = new Date().getDay();
+  const isTue = todayIdx === 2;
+  document.getElementById("todayBadge").textContent = isTue
+    ? "Today is Tuesday • Full 180Q Mock Recommended!"
+    : `Today is ${days[todayIdx]} • Daily 80Q Sprint Recommended`;
+
+  const strip = document.getElementById("weekStrip");
+  strip.innerHTML = days.map((d, idx) => {
+    const active = idx === todayIdx;
+    const tue = idx === 2;
+    return `<div class="rounded-xl p-2 text-center border ${
+      active
+        ? (tue ? "navy-bg text-white border-[#9d174d] shadow-sm" : "bg-pink-600 text-white border-pink-600 shadow-sm")
+        : (tue ? "bg-fuchsia-50 text-fuchsia-900 border-fuchsia-200" : "bg-slate-50 text-slate-600 border-slate-200")
+    }">
+      <div class="text-[11px] font-bold">${d}</div>
+      <div class="text-[10px] font-semibold mt-0.5 opacity-90">${tue ? "180Q" : "80Q"}</div>
+    </div>`;
+  }).join("");
+
+  // Active test metadata
+  const qs = state.loadedQuestions;
+  const counts = {};
+  qs.forEach(q => { counts[q.section || "General"] = (counts[q.section || "General"] || 0) + 1; });
+  const secList = Object.keys(counts);
+  const keyCount = qs.filter(q => /^[ABCD]$/.test(q.answer || "")).length;
+
+  document.getElementById("activeTestTitle").textContent = state.loadedTitle;
+  document.getElementById("activeTestMeta").textContent =
+    `${qs.length} Questions • ${secList.length} Section${secList.length>1?'s':''} • ${keyCount}/${qs.length} Answers Loaded`;
+
+  document.getElementById("activeSectionChips").innerHTML = secList.map(s =>
+    `<div class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2">
+      <div class="text-[11px] font-semibold text-slate-500 truncate">${s}</div>
+      <div class="text-sm font-extrabold text-slate-900">${counts[s]} Qs</div>
+    </div>`
+  ).join("");
+
+  const dailyCount = Math.min(80, qs.length);
+  document.getElementById("daily80Desc").textContent = qs.length >= 80
+    ? `Balanced ${secList.length > 1 ? Math.floor(80 / secList.length) + "×" + secList.length : "80"} questions • ${dailyCount} min`
+    : `All ${dailyCount} loaded questions • ${dailyCount} min`;
+  document.getElementById("fullBtnLabel").textContent = `Start Full ${qs.length}Q Mock`;
+  document.getElementById("fullBtnDesc").textContent = `Complete paper • ${qs.length} min (${(qs.length/60).toFixed(1).replace(/\.0$/,'')} hr${qs.length>=120?'s':''})`;
+
+  // Render Saved Test Library cards
+  const lib = getLibrary();
+  const hist = safeGet(STORAGE_KEY, []);
+  document.getElementById("libraryCountBadge").textContent = `${lib.length} test${lib.length === 1 ? "" : "s"} saved`;
+  const libGrid = document.getElementById("libraryGrid");
+  libGrid.innerHTML = lib.map(t => {
+    const isActive = t.id === state.loadedTestId;
+    const attempts = hist.filter(h => h.testId === t.id || (!h.testId && h.title === t.title));
+    const best = attempts.length ? Math.max(...attempts.map(a => a.net)) : null;
+    const last = attempts.length ? attempts[0] : null;
+    return `<div class="rounded-xl border p-3.5 flex flex-col justify-between gap-2.5 transition ${
+      isActive ? "border-pink-500 bg-pink-50/60 ring-1 ring-pink-200" : "border-slate-200 bg-slate-50/60 hover:border-slate-300"
+    }">
+      <div class="space-y-1">
+        <div class="flex items-start justify-between gap-2">
+          <div class="text-xs font-bold text-slate-900 leading-snug line-clamp-2">${t.title}</div>
+          ${t.builtin ? `<span class="shrink-0 px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold">Built-in</span>` : `<span class="shrink-0 px-1.5 py-0.5 rounded bg-pink-100 text-pink-700 text-[10px] font-bold">${t.addedDate}</span>`}
+        </div>
+        <div class="text-[11px] text-slate-500">
+          ${t.questions.length} Qs &bull; ${attempts.length} attempt${attempts.length === 1 ? "" : "s"}${best !== null ? ` &bull; Best: <strong class="text-emerald-700">${best.toFixed(2)}</strong>` : ""}
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200/70">
+        <button data-lib-load="${t.id}" class="lib-load-btn px-2.5 py-1 rounded-md text-[11px] font-semibold transition ${
+          isActive ? "navy-bg text-white" : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-100"
+        }">${isActive ? "Loaded" : "Load"}</button>
+        <button data-lib-start="${t.id}" class="lib-start-btn px-2.5 py-1 rounded-md bg-pink-600 hover:bg-pink-700 text-white text-[11px] font-semibold transition">
+          ${attempts.length ? "Retake" : "Start"}
+        </button>
+        ${last && last.responses ? `<button data-lib-review="${last.attemptId || ""}" data-lib-title="${t.title}" class="lib-review-btn px-2.5 py-1 rounded-md bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-semibold transition">Review</button>` : ""}
+        ${""}
+      </div>
+    </div>`;
+  }).join("");
+
+  libGrid.querySelectorAll(".lib-load-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const t = getLibrary().find(x => x.id === btn.dataset.libLoad);
+      if (!t) return;
+      state.loadedTestId = t.id;
+      state.loadedTitle = t.title;
+      state.loadedQuestions = t.questions;
+      renderHome();
+      showToast(`Loaded "${t.title}"`);
+    });
+  });
+  libGrid.querySelectorAll(".lib-start-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const t = getLibrary().find(x => x.id === btn.dataset.libStart);
+      if (!t) return;
+      state.loadedTestId = t.id;
+      state.loadedTitle = t.title;
+      state.loadedQuestions = t.questions;
+      startExam(t.questions, t.title, t.questions.length, "full", t.id);
+    });
+  });
+  libGrid.querySelectorAll(".lib-review-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const h = safeGet(STORAGE_KEY, []).find(x => x.attemptId === btn.dataset.libReview);
+      if (h) openSavedAttemptReview(h);
+    });
+  });
+  libGrid.querySelectorAll(".lib-del-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      deleteTestFromLibrary(btn.dataset.libDel);
+      renderHome();
+      showToast("Removed test from library.");
+    });
+  });
+
+  // Recent history preview
+  const wrap = document.getElementById("homeRecentWrap");
+  if (hist.length > 0) {
+    wrap.classList.remove("hidden");
+    document.getElementById("homeRecentList").innerHTML = hist.slice(0, 3).map(h =>
+      `<div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-xs font-bold text-slate-800 truncate">${h.title}</div>
+          <div class="text-[11px] text-slate-500">${h.date} • ${h.name}</div>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="text-sm font-extrabold text-emerald-700">${h.net.toFixed(2)}</div>
+          <div class="text-[10px] text-slate-500">/${h.total}</div>
+        </div>
+      </div>`
+    ).join("");
+  } else {
+    wrap.classList.add("hidden");
+  }
+}
+
+// ==================== TEST SELECTION & START ====================
+function pickBalancedN(questions, targetN) {
+  const n = Math.max(1, Math.min(targetN, questions.length));
+  if (n >= questions.length) return questions.slice();
+  const bySec = {};
+  questions.forEach(q => {
+    const s = q.section || "General";
+    if (!bySec[s]) bySec[s] = [];
+    bySec[s].push(q);
+  });
+  const secs = Object.keys(bySec);
+  const perSec = Math.floor(n / secs.length);
+  let chosen = [];
+  let leftovers = [];
+  secs.forEach(s => {
+    const pool = shuffleArr(bySec[s]);
+    chosen.push(...pool.slice(0, perSec));
+    leftovers.push(...pool.slice(perSec));
+  });
+  if (chosen.length < n) {
+    chosen.push(...shuffleArr(leftovers).slice(0, n - chosen.length));
+  }
+  const secOrder = new Map(secs.map((s, i) => [s, i]));
+  chosen.sort((a, b) => (secOrder.get(a.section) - secOrder.get(b.section)) || (a.id - b.id));
+  return chosen;
+}
+function pickDaily80(questions) {
+  return pickBalancedN(questions, 80);
+}
+
+function startExam(questions, title, minutes, mode, testId = null) {
+  if (!questions || questions.length === 0) {
+    showToast("No questions loaded to start.", true);
+    return;
+  }
+  const nm = document.getElementById("studentNameInput").value.trim() || "Candidate";
+  safeSet(NAME_KEY, nm);
+
+  let finalQs = questions.slice();
+  if (document.getElementById("shuffleToggle").checked && mode !== "retake") {
+    finalQs = shuffleArr(finalQs);
+  }
+
+  state.activeQuestions = finalQs;
+  state.activeTestId = testId || state.loadedTestId;
+  state.activeTitle = title;
+  state.activeMode = mode;
+  state.negMark = document.getElementById("negMarkToggle").checked;
+  state.currentIndex = 0;
+  state.secFilter = "All";
+  state.responses = {};
+  state.marked = new Set();
+  state.visited = new Set([0]);
+  state.totalSeconds = Math.max(60, Math.round(minutes * 60));
+  state.remainingSeconds = state.totalSeconds;
+  state.paused = false;
+  state.startedAt = Date.now();
+
+  document.getElementById("examTitleMini").textContent = title;
+  document.getElementById("qNegBadge").textContent = state.negMark ? "−0.25" : "No neg.";
+  document.getElementById("pauseBtn").innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i>`;
+
+  renderSectionTabs();
+  renderCurrentQuestion();
+  renderPalette();
+  startTimer();
+  switchView("viewExam");
+}
+
+function startTimer() {
+  clearInterval(state.timerId);
+  const update = () => {
+    document.getElementById("timerText").textContent = fmtTime(state.remainingSeconds);
+    const pill = document.getElementById("timerPill");
+    if (state.remainingSeconds <= 300) {
+      pill.className = "flex items-center gap-1 bg-rose-600/90 border border-rose-300 rounded-lg px-2 py-1.5 text-[11px] sm:text-sm font-mono font-bold whitespace-nowrap animate-pulse";
+    } else {
+      pill.className = "flex items-center gap-1 bg-white/10 border border-white/20 rounded-lg px-2 py-1.5 text-[11px] sm:text-sm font-mono font-bold whitespace-nowrap";
+    }
+  };
+  update();
+  state.timerId = setInterval(() => {
+    if (state.paused) return;
+    state.remainingSeconds--;
+    update();
+    if (state.remainingSeconds <= 0) {
+      clearInterval(state.timerId);
+      showToast("Time is up! Submitting automatically.");
+      finalizeExam();
+    }
+  }, 1000);
+}
+
+// ==================== EXAM RENDERING ====================
+function renderSectionTabs() {
+  const secs = ["All"];
+  state.activeQuestions.forEach(q => {
+    const s = q.section || "General";
+    if (!secs.includes(s)) secs.push(s);
+  });
+  document.getElementById("examSectionTabs").innerHTML = secs.map(s => {
+    const active = state.secFilter === s;
+    const label = s === "General Awareness" ? "GA" : s === "Teaching Aptitude" ? "Teaching Apt." : s === "General English" ? "English" : s;
+    return `<button data-sec-tab="${s}" class="sec-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+      active ? "navy-bg text-white shadow-sm" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
+    }">${label}</button>`;
+  }).join("");
+  document.querySelectorAll(".sec-tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.secFilter = btn.dataset.secTab;
+      if (state.secFilter !== "All") {
+        const firstIdx = state.activeQuestions.findIndex(q => (q.section || "General") === state.secFilter);
+        if (firstIdx >= 0) {
+          state.currentIndex = firstIdx;
+          state.visited.add(firstIdx);
+        }
+      }
+      renderSectionTabs();
+      renderCurrentQuestion();
+      renderPalette();
+    });
+  });
+}
+
+function renderCurrentQuestion() {
+  const idx = state.currentIndex;
+  const q = state.activeQuestions[idx];
+  state.visited.add(idx);
+
+  document.getElementById("qBadgeNum").textContent = `Q${idx + 1} of ${state.activeQuestions.length}`;
+  document.getElementById("qBadgeSec").textContent = q.section || "General";
+
+  // Context / passage
+  const ctxBox = document.getElementById("qContextBox");
+  if (q.context) {
+    ctxBox.innerHTML = q.context;
+    ctxBox.classList.remove("hidden");
+  } else {
+    ctxBox.classList.add("hidden");
+  }
+
+  document.getElementById("qStemText").innerHTML = q.stem;
+
+  // Optional SVG Figure
+  const figBox = document.getElementById("qFigureBox");
+  if (q.figure) {
+    figBox.innerHTML = q.figure;
+    figBox.classList.remove("hidden");
+  } else {
+    figBox.classList.add("hidden");
+  }
+
+  // Options A/B/C/D
+  const ltrs = ["A", "B", "C", "D"];
+  const chosen = state.responses[idx] || null;
+  const grid = document.getElementById("qOptionsGrid");
+  grid.className = q.optsSvg ? "grid grid-cols-2 sm:grid-cols-4 gap-3" : "grid grid-cols-1 gap-2.5";
+
+  grid.innerHTML = ltrs.map((ltr, oi) => {
+    const sel = chosen === ltr;
+    const optHtml = q.options[oi] || "";
+    if (q.optsSvg) {
+      return `<button data-opt="${ltr}" class="opt-btn opt-svg p-4 rounded-xl border-2 flex flex-col items-center justify-center gap-2 transition ${
+        sel ? "border-pink-600 bg-pink-50 ring-2 ring-pink-200" : "border-slate-200 bg-white hover:border-pink-300 hover:bg-slate-50"
+      }">
+        <div class="w-full flex justify-center">${optHtml}</div>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${sel ? "bg-pink-600 text-white" : "bg-slate-100 text-slate-700"}">${ltr}</span>
+      </button>`;
+    }
+    return `<button data-opt="${ltr}" class="opt-btn w-full text-left px-4 py-3.5 rounded-xl border-2 flex items-center gap-3.5 transition ${
+      sel ? "border-pink-600 bg-pink-50/90 shadow-sm" : "border-slate-200 bg-white hover:border-pink-300 hover:bg-slate-50"
+    }">
+      <span class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center text-sm font-extrabold border ${
+        sel ? "bg-pink-600 text-white border-pink-600" : "bg-slate-100 text-slate-700 border-slate-200"
+      }">${ltr}</span>
+      <span class="text-sm sm:text-base font-medium text-slate-800 leading-snug">${optHtml}</span>
+    </button>`;
+  }).join("");
+
+  grid.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.responses[idx] = btn.dataset.opt;
+      renderCurrentQuestion();
+      renderPalette();
+    });
+  });
+
+  // Mark button state
+  const isMarked = state.marked.has(idx);
+  document.getElementById("markReviewText").textContent = isMarked ? "Unmark Review" : "Mark for Review";
+  document.getElementById("prevQBtn").disabled = idx === 0;
+  document.getElementById("prevQBtn").classList.toggle("opacity-40", idx === 0);
+  document.getElementById("nextQBtn").innerHTML = idx === state.activeQuestions.length - 1
+    ? `Save &amp; Finish <i data-lucide="check" class="w-4 h-4"></i>`
+    : `Save &amp; Next <i data-lucide="chevron-right" class="w-4 h-4"></i>`;
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderPalette() {
+  let cAns = 0, cUnans = 0, cMark = 0, cNew = 0;
+  state.activeQuestions.forEach((_, i) => {
+    const has = !!state.responses[i];
+    const mk = state.marked.has(i);
+    const vis = state.visited.has(i);
+    if (mk) cMark++;
+    if (has) cAns++;
+    else if (vis) cUnans++;
+    else cNew++;
+  });
+
+  document.getElementById("cntAns").textContent = cAns;
+  document.getElementById("cntUnans").textContent = cUnans;
+  document.getElementById("cntMark").textContent = cMark;
+  document.getElementById("cntNew").textContent = cNew;
+  document.getElementById("progAnswered").textContent = cAns;
+  document.getElementById("progTotal").textContent = state.activeQuestions.length;
+
+  const grid = document.getElementById("paletteGrid");
+  grid.innerHTML = state.activeQuestions.map((q, i) => {
+    if (state.secFilter !== "All" && (q.section || "General") !== state.secFilter) return "";
+    const active = i === state.currentIndex;
+    const has = !!state.responses[i];
+    const mk = state.marked.has(i);
+    const vis = state.visited.has(i);
+    let cls = "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+    if (mk && has) cls = "bg-amber-400 text-slate-950 border-amber-500 ring-2 ring-emerald-400";
+    else if (mk) cls = "bg-amber-400 text-slate-950 border-amber-500";
+    else if (has) cls = "bg-emerald-500 text-white border-emerald-600";
+    else if (vis) cls = "bg-rose-400 text-white border-rose-500";
+    if (active) cls += " ring-2 ring-offset-1 ring-pink-600 font-extrabold";
+
+    return `<button data-jump="${i}" class="palette-btn h-9 rounded-lg border text-xs font-bold ${cls}">${i + 1}</button>`;
+  }).join("");
+
+  grid.querySelectorAll(".palette-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.currentIndex = Number(btn.dataset.jump);
+      renderCurrentQuestion();
+      renderPalette();
+      // Auto-close mobile palette drawer
+      if (window.innerWidth < 1024) {
+        document.getElementById("paletteSidebar").classList.add("hidden");
+      }
+    });
+  });
+}
+
+// ==================== SUBMIT & RESULTS ====================
+function openSubmitModal() {
+  const tot = state.activeQuestions.length;
+  const ans = Object.keys(state.responses).length;
+  const mk = state.marked.size;
+  const sk = tot - ans;
+  document.getElementById("submitStatsGrid").innerHTML = `
+    <div><div class="text-lg font-extrabold text-emerald-600">${ans}</div><div class="text-slate-500">Answered</div></div>
+    <div><div class="text-lg font-extrabold text-rose-500">${sk}</div><div class="text-slate-500">Unanswered</div></div>
+    <div><div class="text-lg font-extrabold text-amber-500">${mk}</div><div class="text-slate-500">Marked</div></div>
+  `;
+  document.getElementById("submitModal").classList.remove("hidden");
+}
+
+function finalizeExam() {
+  clearInterval(state.timerId);
+  document.getElementById("submitModal").classList.add("hidden");
+
+  const qs = state.activeQuestions;
+  const elapsed = Math.max(1, state.totalSeconds - state.remainingSeconds);
+  const penaltyPerWrong = state.negMark ? 0.25 : 0;
+
+  let correct = 0, wrong = 0, skipped = 0;
+  const secStats = {};
+  const details = [];
+
+  qs.forEach((q, i) => {
+    const sec = q.section || "General";
+    if (!secStats[sec]) secStats[sec] = { correct: 0, wrong: 0, skipped: 0, total: 0 };
+    secStats[sec].total++;
+
+    const ua = state.responses[i] || null;
+    const ka = q.answer || null;
+    let status = "skipped";
+    if (!ua) {
+      skipped++; secStats[sec].skipped++; status = "skipped";
+    } else if (ka && ua === ka) {
+      correct++; secStats[sec].correct++; status = "correct";
+    } else if (ka) {
+      wrong++; secStats[sec].wrong++; status = "wrong";
+    } else {
+      status = "ungraded";
+    }
+    details.push({ idx: i, q, ua, ka, status });
+  });
+
+  const penalty = wrong * penaltyPerWrong;
+  const net = correct - penalty;
+  const attempted = correct + wrong;
+  const acc = attempted > 0 ? Math.round((correct / attempted) * 1000) / 10 : 0;
+
+  state.lastResult = { correct, wrong, skipped, penalty, net, acc, total: qs.length, elapsed, secStats, details };
+
+  // Save full attempt snapshot to history so any past test can be reviewed & retaken anytime
+  const hist = safeGet(STORAGE_KEY, []);
+  const attemptId = "att_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+  const respById = {};
+  qs.forEach((q, i) => { if (state.responses[i]) respById[q.id ?? i] = state.responses[i]; });
+  hist.unshift({
+    attemptId,
+    testId: state.activeTestId || state.loadedTestId,
+    date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+    name: safeGet(NAME_KEY, "Candidate"),
+    title: state.activeTitle,
+    correct, wrong, skipped, penalty, net, acc,
+    total: qs.length,
+    elapsed,
+    negMark: state.negMark,
+    responses: state.responses,
+    responsesById: respById,
+    questionIds: qs.map(q => q.id)
+  });
+  safeSet(STORAGE_KEY, hist.slice(0, 60));
+
+  renderResults();
+  switchView("viewResults");
+}
+
+function renderResults() {
+  const r = state.lastResult;
+  document.getElementById("resTitle").textContent = state.activeTitle;
+  document.getElementById("resMeta").textContent =
+    `Candidate: ${safeGet(NAME_KEY, "Candidate")} • Time Taken: ${fmtTime(r.elapsed)} • ${r.correct} Right, ${r.wrong} Wrong, ${r.skipped} Skipped`;
+  document.getElementById("resNet").textContent = r.net.toFixed(2);
+  document.getElementById("resRaw").textContent = `${r.correct}/${r.total}`;
+  document.getElementById("resAcc").textContent = `${r.acc}%`;
+  document.getElementById("resNeg").textContent = `−${r.penalty.toFixed(2)}`;
+
+  const secs = Object.keys(r.secStats);
+  const tbody = document.getElementById("resSecTableBody");
+  tbody.innerHTML = secs.map(s => {
+    const st = r.secStats[s];
+    const sNet = st.correct - (state.negMark ? st.wrong * 0.25 : 0);
+    return `<tr>
+      <td class="py-2.5 px-2 font-semibold text-slate-800">${s}</td>
+      <td class="py-2.5 px-2 text-center font-bold text-emerald-600">${st.correct}</td>
+      <td class="py-2.5 px-2 text-center font-bold text-rose-500">${st.wrong}</td>
+      <td class="py-2.5 px-2 text-center text-slate-500">${st.skipped}</td>
+      <td class="py-2.5 px-2 text-right font-extrabold text-slate-900">${sNet.toFixed(2)}/${st.total}</td>
+    </tr>`;
+  }).join("");
+
+  // Chart.js
+  const ctx = document.getElementById("secChart").getContext("2d");
+  if (state.chartInstance) state.chartInstance.destroy();
+  state.chartInstance = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: secs.map(s => s === "General Awareness" ? "GA" : s === "Teaching Aptitude" ? "Teaching Apt." : s === "General English" ? "English" : s),
+      datasets: [
+        { label: "Correct", data: secs.map(s => r.secStats[s].correct), backgroundColor: "#10b981", borderRadius: 6 },
+        { label: "Wrong", data: secs.map(s => r.secStats[s].wrong), backgroundColor: "#f43f5e", borderRadius: 6 },
+        { label: "Skipped", data: secs.map(s => r.secStats[s].skipped), backgroundColor: "#cbd5e1", borderRadius: 6 }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { stacked: true, grid: { display: false } },
+        y: { stacked: true, beginAtZero: true }
+      },
+      plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } }
+    }
+  });
+
+  state.revFilter = r.wrong > 0 ? "wrong" : (r.skipped > 0 ? "skipped" : "all");
+  renderReviewList();
+}
+
+function openSavedAttemptReview(h) {
+  const lib = getLibrary();
+  const testObj = lib.find(t => t.id === h.testId) || lib.find(t => t.title === h.title);
+  if (!testObj) {
+    showToast("The saved test for this attempt was deleted.", true);
+    return;
+  }
+  // Reconstruct the exact question list attempted
+  let qs = testObj.questions;
+  if (Array.isArray(h.questionIds) && h.questionIds.length > 0 && h.questionIds.length < testObj.questions.length) {
+    const byId = new Map(testObj.questions.map(q => [q.id, q]));
+    const matched = h.questionIds.map(id => byId.get(id)).filter(Boolean);
+    if (matched.length === h.questionIds.length) qs = matched;
+  }
+  state.activeTestId = testObj.id;
+  state.activeTitle = h.title;
+  state.negMark = h.negMark !== undefined ? h.negMark : true;
+  const penaltyPerWrong = state.negMark ? 0.25 : 0;
+  let correct = 0, wrong = 0, skipped = 0;
+  const secStats = {};
+  const details = [];
+  qs.forEach((q, i) => {
+    const sec = q.section || "General";
+    if (!secStats[sec]) secStats[sec] = { correct: 0, wrong: 0, skipped: 0, total: 0 };
+    secStats[sec].total++;
+    const ua = (h.responses && h.responses[i]) || (h.responsesById && h.responsesById[q.id]) || null;
+    const ka = q.answer || null;
+    let status = "skipped";
+    if (!ua) { skipped++; secStats[sec].skipped++; }
+    else if (ka && ua === ka) { correct++; secStats[sec].correct++; status = "correct"; }
+    else if (ka) { wrong++; secStats[sec].wrong++; status = "wrong"; }
+    details.push({ idx: i, q, ua, ka, status });
+  });
+  const penalty = wrong * penaltyPerWrong;
+  const net = correct - penalty;
+  const att = correct + wrong;
+  const acc = att > 0 ? Math.round((correct / att) * 1000) / 10 : 0;
+  state.lastResult = { correct, wrong, skipped, penalty, net, acc, total: qs.length, elapsed: h.elapsed || 0, secStats, details };
+  renderResults();
+  switchView("viewResults");
+}
+
+function renderReviewList() {
+  document.querySelectorAll(".rev-filter-btn").forEach(btn => {
+    const act = btn.dataset.revFilter === state.revFilter;
+    btn.className = act
+      ? "rev-filter-btn px-3 py-1.5 rounded-lg bg-slate-900 text-white"
+      : "rev-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200";
+  });
+
+  const filtered = state.lastResult.details.filter(d => state.revFilter === "all" || d.status === state.revFilter);
+  const box = document.getElementById("revListContainer");
+  if (filtered.length === 0) {
+    box.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">No questions in this filter.</div>`;
+    return;
+  }
+
+  const ltrs = ["A", "B", "C", "D"];
+  box.innerHTML = filtered.map(d => {
+    const badge = d.status === "correct"
+      ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold">Correct (+1)</span>`
+      : d.status === "wrong"
+      ? `<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">Wrong (${state.negMark?"−0.25":"0"})</span>`
+      : `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-bold">Skipped (0)</span>`;
+
+    return `<div class="rounded-xl border border-slate-200 p-4 space-y-2.5 break-inside-avoid">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="font-extrabold text-sm navy-text">Q${d.idx + 1}.</span>
+          <span class="text-[11px] font-semibold text-slate-500">${d.q.section || "General"}</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          ${d.ua ? `<span class="text-slate-600">You: <strong>${d.ua}</strong></span>` : ""}
+          ${d.ka ? `<span class="text-emerald-700">Key: <strong>${d.ka}</strong></span>` : ""}
+          ${badge}
+        </div>
+      </div>
+      <div class="text-sm font-medium text-slate-900 leading-relaxed">${d.q.stem}</div>
+      ${d.q.figure ? `<div class="svg-box py-1">${d.q.figure}</div>` : ""}
+      <div class="${d.q.optsSvg ? "grid grid-cols-2 sm:grid-cols-4 gap-2" : "grid grid-cols-1 sm:grid-cols-2 gap-1.5"} text-xs">
+        ${ltrs.map((l, oi) => {
+          const isKey = d.ka === l;
+          const isUserWrong = d.ua === l && d.ua !== d.ka;
+          let cls = "border-slate-200 bg-slate-50 text-slate-700";
+          if (isKey) cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+          else if (isUserWrong) cls = "border-rose-400 bg-rose-50 text-rose-900 font-semibold line-through decoration-rose-500";
+          return `<div class="px-3 py-2 rounded-lg border ${cls} ${d.q.optsSvg ? "opt-svg flex flex-col items-center gap-1" : "flex items-center gap-2"}">
+            <span class="font-bold">${l})</span>
+            <span>${d.q.options[oi] || ""}</span>
+          </div>`;
+        }).join("")}
+      </div>
+      ${d.q.explanation ? `<div class="mt-2 rounded-lg bg-pink-50/90 border border-pink-200 px-3.5 py-2.5 text-xs text-pink-950 leading-relaxed"><strong class="text-pink-800">Explanation:</strong> ${d.q.explanation}</div>` : ""}
+    </div>`;
+  }).join("");
+}
+
+// ==================== HISTORY VIEW ====================
+function renderHistory() {
+  const hist = safeGet(STORAGE_KEY, []);
+  const body = document.getElementById("historyTableBody");
+  if (hist.length === 0) {
+    body.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-sm text-slate-500">No saved attempts yet. Complete a test to see progress here!</td></tr>`;
+    return;
+  }
+  body.innerHTML = hist.map((h, hi) => `<tr>
+    <td class="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">${h.date}</td>
+    <td class="py-3 px-4 text-xs font-semibold text-slate-800">${h.name}</td>
+    <td class="py-3 px-4 text-xs font-medium text-slate-800">${h.title}</td>
+    <td class="py-3 px-4 text-xs text-center whitespace-nowrap">
+      <span class="text-emerald-600 font-bold">${h.correct}</span> /
+      <span class="text-rose-500 font-bold">${h.wrong}</span> /
+      <span class="text-slate-500">${h.skipped}</span>
+    </td>
+    <td class="py-3 px-4 text-sm font-extrabold text-right navy-text whitespace-nowrap">${h.net.toFixed(2)}/${h.total}</td>
+    <td class="py-3 px-4 text-right whitespace-nowrap">
+      <div class="inline-flex items-center gap-1.5">
+        ${h.responses ? `<button data-hist-rev="${hi}" class="hist-rev-btn px-2.5 py-1 rounded-md bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-700 text-[11px] font-semibold">Review</button>` : ""}
+        <button data-hist-retake="${hi}" class="hist-retake-btn px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold">Retake</button>
+      </div>
+    </td>
+  </tr>`).join("");
+  body.querySelectorAll(".hist-rev-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const h = safeGet(STORAGE_KEY, [])[Number(btn.dataset.histRev)];
+      if (h) openSavedAttemptReview(h);
+    });
+  });
+  body.querySelectorAll(".hist-retake-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const h = safeGet(STORAGE_KEY, [])[Number(btn.dataset.histRetake)];
+      if (!h) return;
+      const lib = getLibrary();
+      const t = lib.find(x => x.id === h.testId) || lib.find(x => x.title === h.title);
+      if (!t) { showToast("Original test no longer in library.", true); return; }
+      startExam(t.questions, t.title, t.questions.length, "full", t.id);
+    });
+  });
+}
+
+// ==================== CLIENT-SIDE PDF & TEXT PARSER ====================
+function parseQuestionsFromText(rawText) {
+  // Normalize spaces
+  let text = rawText.replace(/\r/g, "\n").replace(/\u00a0/g, " ").replace(/[ \t]+/g, " ");
+
+  // Extract Answer Key section if present
+  const keyMap = {};
+  let mainText = text;
+  const akIdx = text.search(/verified\s+complete\s+answer\s+key|answer\s+key\s*\(q/i);
+  if (akIdx !== -1) {
+    mainText = text.slice(0, akIdx);
+    const akText = text.slice(akIdx);
+    const rePair = /\b(\d{1,3})\s*[:\-.)]?\s+([ABCD])\b/g;
+    let m;
+    while ((m = rePair.exec(akText)) !== null) {
+      const n = parseInt(m[1], 10);
+      if (n >= 1 && n <= 300 && !keyMap[n]) keyMap[n] = m[2];
+    }
+  }
+
+  // Detect sections & split Q blocks
+  const qRegex = /(?:^|\n|\s)Q(\d{1,3})\.\s+/g;
+  const hits = [];
+  let match;
+  while ((match = qRegex.exec(mainText)) !== null) {
+    hits.push({ num: parseInt(match[1], 10), start: match.index + match[0].length, fullStart: match.index });
+  }
+
+  const questions = [];
+  let currentSec = "General";
+  const secPatterns = [
+    ["General English", /GENERAL ENGLISH/i],
+    ["General Awareness", /GENERAL AWARENESS/i],
+    ["Teaching Aptitude", /APTITUDE FOR TEACHING|TEACHING APTITUDE/i],
+    ["Reasoning", /REASONING/i]
+  ];
+
+  for (let i = 0; i < hits.length; i++) {
+    const h = hits[i];
+    const prevEnd = i === 0 ? 0 : hits[i - 1].start;
+    const between = mainText.slice(prevEnd, h.fullStart);
+    secPatterns.forEach(([label, rx]) => { if (rx.test(between)) currentSec = label; });
+
+    const blockEnd = i + 1 < hits.length ? hits[i + 1].fullStart : mainText.length;
+    const block = mainText.slice(h.start, blockEnd).trim();
+
+    // Split options A) B) C) D)
+    const optMatch = block.match(/([\s\S]*?)\s*A\)\s*([\s\S]*?)\s*B\)\s*([\s\S]*?)\s*C\)\s*([\s\S]*?)\s*D\)\s*([\s\S]*)$/);
+    if (!optMatch) continue;
+    const stem = optMatch[1].replace(/Directions\s*\([^)]+\):[\s\S]*$/i, "").trim();
+    let dRaw = optMatch[5];
+    let explanation = "";
+    const expM = dRaw.match(/\s*Explanation\s*:\s*([\s\S]*)$/i);
+    if (expM) {
+      explanation = expM[1].replace(/Page\s+\d+\s+of\s+\d+/gi, "").trim();
+      dRaw = dRaw.slice(0, expM.index);
+    }
+    const opts = [optMatch[2], optMatch[3], optMatch[4], dRaw].map(o =>
+      o.replace(/Directions\s*\([^)]+\):[\s\S]*$/i, "").replace(/Page\s+\d+\s+of\s+\d+/gi, "").trim()
+    );
+    if (!stem) continue;
+
+    // Infer standard JKBOPEE section if not detected from header
+    let sec = currentSec;
+    if (sec === "General" && hits.length >= 150) {
+      sec = h.num <= 45 ? "General English" : h.num <= 90 ? "General Awareness" : h.num <= 135 ? "Teaching Aptitude" : "Reasoning";
+    }
+
+    questions.push({
+      id: h.num,
+      section: sec,
+      stem,
+      options: opts,
+      answer: keyMap[h.num] || null,
+      ...(explanation ? { explanation } : {})
+    });
+  }
+
+  // Deduplicate by id keeping first clean occurrence
+  const seen = new Set();
+  return questions.filter(q => (seen.has(q.id) ? false : (seen.add(q.id), true))).sort((a, b) => a.id - b.id);
+}
+
+async function handlePdfUpload(file) {
+  const statusEl = document.getElementById("pdfParseStatus");
+  statusEl.classList.remove("hidden");
+  statusEl.className = "rounded-xl p-3 text-xs font-medium border bg-pink-50 border-blue-200 text-blue-800";
+  statusEl.textContent = `Reading "${file.name}" in browser...`;
+
+  try {
+    const buf = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+    let fullText = "";
+
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const page = await pdf.getPage(p);
+      const vp = page.getViewport({ scale: 1 });
+      const tc = await page.getTextContent();
+      const midX = vp.width / 2;
+
+      // Sort left column top->bottom, then right column top->bottom (skip answer key page)
+      const items = tc.items.filter(it => it.str && it.str.trim() !== "");
+      const pageRaw = items.map(it => it.str).join(" ");
+      const isAkPage = /verified\s+complete\s+answer\s+key/i.test(pageRaw);
+
+      if (isAkPage) {
+        // Keep exact row-based reading for answer key table
+        const rows = items.slice().sort((a, b) => Math.abs(b.transform[5] - a.transform[5]) > 4 ? b.transform[5] - a.transform[5] : a.transform[4] - b.transform[4]);
+        fullText += "\n" + rows.map(it => it.str).join(" ") + "\n";
+      } else {
+        const left = items.filter(it => it.transform[4] < midX - 8).sort((a, b) => Math.abs(b.transform[5] - a.transform[5]) > 4 ? b.transform[5] - a.transform[5] : a.transform[4] - b.transform[4]);
+        const right = items.filter(it => it.transform[4] >= midX - 8).sort((a, b) => Math.abs(b.transform[5] - a.transform[5]) > 4 ? b.transform[5] - a.transform[5] : a.transform[4] - b.transform[4]);
+        const fmtCol = (arr) => {
+          let out = "", lastY = null;
+          for (const it of arr) {
+            const y = it.transform[5];
+            if (lastY !== null && Math.abs(lastY - y) > 6) out += "\n";
+            else if (out) out += " ";
+            out += it.str;
+            lastY = y;
+          }
+          return out;
+        };
+        fullText += "\n" + fmtCol(left) + "\n" + fmtCol(right) + "\n";
+      }
+    }
+
+    const qs = parseQuestionsFromText(fullText);
+    if (qs.length === 0) {
+      statusEl.className = "rounded-xl p-3 text-xs font-medium border bg-rose-50 border-rose-200 text-rose-800";
+      statusEl.textContent = "Could not find Q1./A)/B)/C)/D) format in this PDF. Try Paste Text or JSON upload.";
+      return;
+    }
+
+    const title = file.name.replace(/\.pdf$/i, "").replace(/_/g, " ");
+    const withKeys = qs.filter(q => /^[ABCD]$/.test(q.answer || "")).length;
+    statusEl.className = "rounded-xl p-3 text-xs font-medium border bg-emerald-50 border-emerald-200 text-emerald-800";
+    statusEl.textContent = `Loaded ${qs.length} questions (${withKeys}/${qs.length} answers detected) from "${file.name}"!`;
+
+    state.loadedTestId = saveTestToLibrary(title, qs, "PDF");
+    state.loadedTitle = title;
+    state.loadedQuestions = qs;
+    renderHome();
+
+    if (withKeys < qs.length) {
+      state.pendingUpload = qs;
+      document.getElementById("keyWarnText").textContent =
+        `Detected ${qs.length} questions, but ${qs.length - withKeys} answer(s) were missing from the PDF key. Paste them below (optional) or continue.`;
+      document.getElementById("manualKeyInput").value = "";
+      document.getElementById("keyWarnModal").classList.remove("hidden");
+    } else {
+      renderAdminList(); showToast(`Loaded ${qs.length} questions with full answer key!`);
+    }
+  } catch (err) {
+    console.error(err);
+    statusEl.className = "rounded-xl p-3 text-xs font-medium border bg-rose-50 border-rose-200 text-rose-800";
+    statusEl.textContent = "Error reading PDF. Make sure it's a text-based PDF (not scanned photos).";
+  }
+}
+
+// ==================== WIRE EVENTS ====================
+document.getElementById("brandBtn").addEventListener("click", () => {
+  if (!document.getElementById("viewExam").classList.contains("hidden")) {
+    openSubmitModal();
+  } else {
+    renderHome();
+    switchView("viewHome");
+  }
+});
+
+document.getElementById("startDaily80Btn").addEventListener("click", () => {
+  const dailyQs = pickDaily80(state.loadedQuestions);
+  const mins = Math.max(5, Number(document.getElementById("customTimerInput").value) || dailyQs.length);
+  startExam(dailyQs, `${state.loadedTitle} (Daily ${dailyQs.length}Q)`, mins, "daily");
+});
+
+document.getElementById("startFullBtn").addEventListener("click", () => {
+  const mins = Math.max(5, Number(document.getElementById("customTimerInput").value) || state.loadedQuestions.length);
+  startExam(state.loadedQuestions, state.loadedTitle, mins, "full");
+});
+
+document.querySelectorAll(".preset-q-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.getElementById("customCountInput").value = btn.dataset.presetQ;
+  });
+});
+
+document.getElementById("startCustomBtn").addEventListener("click", () => {
+  const rawN = Number(document.getElementById("customCountInput").value);
+  const customQs = rawN > 0 ? pickBalancedN(state.loadedQuestions, rawN) : state.loadedQuestions;
+  const mins = Math.max(5, Number(document.getElementById("customTimerInput").value) || customQs.length);
+  startExam(customQs, `${state.loadedTitle} (${customQs.length}Q)`, mins, "custom");
+});
+
+document.getElementById("resetStarterBtn").addEventListener("click", () => {
+  state.loadedTestId = "starter_2023_180";
+  state.loadedTitle = STARTER_TITLE;
+  state.loadedQuestions = STARTER_QUESTIONS;
+  document.getElementById("pdfParseStatus").classList.add("hidden");
+  renderHome();
+  renderAdminList(); showToast("Reloaded built-in 2023-Pattern 180Q Mock.");
+});
+
+document.getElementById("exportJsonBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({ title: state.loadedTitle, questions: state.loadedQuestions }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (state.loadedTitle.replace(/[^a-z0-9]+/gi, "_") || "jkbopee_test") + ".json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("Test JSON downloaded!");
+});
+
+// Import tabs
+document.querySelectorAll(".import-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const t = btn.dataset.importTab;
+    document.querySelectorAll(".import-tab").forEach(b => {
+      b.className = b === btn
+        ? "import-tab flex-1 py-1.5 rounded-md bg-white text-slate-900 shadow-sm transition"
+        : "import-tab flex-1 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition";
+    });
+    document.getElementById("importPanePdf").classList.toggle("hidden", t !== "pdf");
+    document.getElementById("importPaneJson").classList.toggle("hidden", t !== "json");
+    document.getElementById("importPanePaste").classList.toggle("hidden", t !== "paste");
+  });
+});
+
+// PDF drag/drop + browse
+const pdfInput = document.getElementById("pdfFileInput");
+const dropZone = document.getElementById("pdfDropZone");
+pdfInput.addEventListener("change", e => { if (e.target.files[0]) handlePdfUpload(e.target.files[0]); });
+["dragenter", "dragover"].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add("border-pink-500", "bg-pink-50"); }));
+["dragleave", "drop"].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.remove("border-pink-500", "bg-pink-50"); }));
+dropZone.addEventListener("drop", e => { if (e.dataTransfer.files[0]) handlePdfUpload(e.dataTransfer.files[0]); });
+
+// JSON upload
+document.getElementById("jsonFileInput").addEventListener("change", async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    const qs = Array.isArray(data) ? data : data.questions;
+    if (!Array.isArray(qs) || qs.length === 0) throw new Error("Invalid");
+    const tTitle = data.title || f.name.replace(/\.json$/i, "");
+    state.loadedTestId = saveTestToLibrary(tTitle, qs, "JSON");
+    state.loadedTitle = tTitle;
+    state.loadedQuestions = qs;
+    renderHome();
+    renderAdminList(); showToast(`Saved & loaded "${tTitle}" (${qs.length} Qs)!`);
+  } catch {
+    showToast("Invalid test JSON file.", true);
+  }
+});
+
+// Paste text parser
+document.getElementById("parsePasteBtn").addEventListener("click", () => {
+  const txt = document.getElementById("pasteTextArea").value.trim();
+  if (!txt) { showToast("Paste some questions first.", true); return; }
+  const qs = parseQuestionsFromText(txt);
+  if (qs.length === 0) { showToast("Couldn't detect Q1. / A) / B) / C) / D) format.", true); return; }
+  const pTitle = document.getElementById("pasteTitleInput").value.trim() || `Custom ${qs.length}Q Test`;
+  state.loadedTestId = saveTestToLibrary(pTitle, qs, "Pasted");
+  state.loadedTitle = pTitle;
+  state.loadedQuestions = qs;
+  renderHome();
+  renderAdminList(); showToast(`Saved & loaded "${pTitle}" (${qs.length} Qs)!`);
+});
+
+// Exam Controls
+document.getElementById("prevQBtn").addEventListener("click", () => {
+  if (state.currentIndex > 0) {
+    state.currentIndex--;
+    renderCurrentQuestion();
+    renderPalette();
+  }
+});
+document.getElementById("nextQBtn").addEventListener("click", () => {
+  if (state.currentIndex < state.activeQuestions.length - 1) {
+    state.currentIndex++;
+    renderCurrentQuestion();
+    renderPalette();
+  } else {
+    openSubmitModal();
+  }
+});
+document.getElementById("markReviewBtn").addEventListener("click", () => {
+  if (state.marked.has(state.currentIndex)) state.marked.delete(state.currentIndex);
+  else state.marked.add(state.currentIndex);
+  renderCurrentQuestion();
+  renderPalette();
+});
+document.getElementById("clearRespBtn").addEventListener("click", () => {
+  delete state.responses[state.currentIndex];
+  renderCurrentQuestion();
+  renderPalette();
+});
+document.getElementById("pauseBtn").addEventListener("click", () => {
+  state.paused = !state.paused;
+  document.getElementById("pauseBtn").innerHTML = state.paused
+    ? `<i data-lucide="play" class="w-4 h-4 text-emerald-300"></i>`
+    : `<i data-lucide="pause" class="w-4 h-4"></i>`;
+  if (window.lucide) lucide.createIcons();
+  showToast(state.paused ? "Timer paused" : "Timer resumed");
+});
+document.getElementById("submitTopBtn").addEventListener("click", openSubmitModal);
+document.getElementById("submitSideBtn").addEventListener("click", openSubmitModal);
+document.getElementById("cancelSubmitBtn").addEventListener("click", () => document.getElementById("submitModal").classList.add("hidden"));
+document.getElementById("confirmSubmitBtn").addEventListener("click", finalizeExam);
+
+// Question Number Navigator Modal (works seamlessly on phone, tablet & desktop)
+function openQNavModal() {
+  let cAns = 0, cUnans = 0, cMark = 0, cNew = 0;
+  state.activeQuestions.forEach((_, i) => {
+    const has = !!state.responses[i];
+    const mk = state.marked.has(i);
+    const vis = state.visited.has(i);
+    if (mk) cMark++;
+    if (has) cAns++;
+    else if (vis) cUnans++;
+    else cNew++;
+  });
+  document.getElementById("mCntAns").textContent = cAns;
+  document.getElementById("mCntUnans").textContent = cUnans;
+  document.getElementById("mCntMark").textContent = cMark;
+  document.getElementById("mCntNew").textContent = cNew;
+
+  const grid = document.getElementById("qNavModalGrid");
+  grid.innerHTML = state.activeQuestions.map((q, i) => {
+    const active = i === state.currentIndex;
+    const has = !!state.responses[i];
+    const mk = state.marked.has(i);
+    const vis = state.visited.has(i);
+    let cls = "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+    if (mk && has) cls = "bg-amber-400 text-slate-950 border-amber-500 ring-2 ring-emerald-400";
+    else if (mk) cls = "bg-amber-400 text-slate-950 border-amber-500";
+    else if (has) cls = "bg-emerald-500 text-white border-emerald-600";
+    else if (vis) cls = "bg-rose-400 text-white border-rose-500";
+    if (active) cls += " ring-2 ring-offset-1 ring-pink-600 font-extrabold";
+    return `<button data-mjump="${i}" class="mjump-btn h-10 rounded-lg border text-xs font-bold transition ${cls}">${i + 1}</button>`;
+  }).join("");
+
+  grid.querySelectorAll(".mjump-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.currentIndex = Number(btn.dataset.mjump);
+      state.secFilter = "All";
+      document.getElementById("qNavModal").classList.add("hidden");
+      renderSectionTabs();
+      renderCurrentQuestion();
+      renderPalette();
+    });
+  });
+
+  document.getElementById("qNavModal").classList.remove("hidden");
+  if (window.lucide) lucide.createIcons();
+}
+
+document.getElementById("togglePaletteMobileBtn").addEventListener("click", openQNavModal);
+document.getElementById("openQModalBtn").addEventListener("click", openQNavModal);
+document.getElementById("closeQNavModalBtn").addEventListener("click", () => {
+  document.getElementById("qNavModal").classList.add("hidden");
+});
+document.getElementById("qNavModal").addEventListener("click", e => {
+  if (e.target.id === "qNavModal") document.getElementById("qNavModal").classList.add("hidden");
+});
+document.getElementById("closePaletteMobileBtn").addEventListener("click", () => {
+  document.getElementById("paletteSidebar").classList.add("hidden");
+});
+
+// Keyboard shortcuts during exam
+document.addEventListener("keydown", e => {
+  if (document.getElementById("viewExam").classList.contains("hidden")) return;
+  if (e.key === "Escape") { document.getElementById("qNavModal").classList.add("hidden"); return; }
+  if (!document.getElementById("qNavModal").classList.contains("hidden")) return;
+  if (!document.getElementById("submitModal").classList.contains("hidden")) return;
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D"].includes(k)) {
+    state.responses[state.currentIndex] = k;
+    renderCurrentQuestion();
+    renderPalette();
+  } else if (e.key === "ArrowRight") {
+    document.getElementById("nextQBtn").click();
+  } else if (e.key === "ArrowLeft") {
+    document.getElementById("prevQBtn").click();
+  } else if (k === "M") {
+    document.getElementById("markReviewBtn").click();
+  }
+});
+
+// Results buttons
+document.querySelectorAll(".rev-filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.revFilter = btn.dataset.revFilter;
+    renderReviewList();
+  });
+});
+document.getElementById("retakeWrongBtn").addEventListener("click", () => {
+  const retry = state.lastResult.details.filter(d => d.status === "wrong" || d.status === "skipped").map(d => d.q);
+  if (retry.length === 0) { showToast("All questions were correct — nothing to retake!"); return; }
+  startExam(retry, `${state.activeTitle} — Retry Wrong & Skipped`, Math.max(10, retry.length), "retake");
+});
+document.getElementById("printReviewBtn").addEventListener("click", () => window.print());
+document.getElementById("backHomeFromResBtn").addEventListener("click", () => { renderHome(); switchView("viewHome"); });
+
+// History & Modals
+document.getElementById("navHistoryBtn").addEventListener("click", () => { renderHistory(); switchView("viewHistory"); });
+document.getElementById("viewAllHistoryBtn").addEventListener("click", () => { renderHistory(); switchView("viewHistory"); });
+document.getElementById("backHomeFromHistBtn").addEventListener("click", () => { renderHome(); switchView("viewHome"); });
+document.getElementById("backupDataBtn").addEventListener("click", () => {
+  const payload = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    name: safeGet(NAME_KEY, "Vaani"),
+    library: safeGet(LIBRARY_KEY, []),
+    history: safeGet(STORAGE_KEY, [])
+  };
+  const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `JKBOPEE_CBT_Backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("Backup downloaded (all saved tests & scores)!");
+});
+document.getElementById("restoreDataInput").addEventListener("change", async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    if (!Array.isArray(data.library) && !Array.isArray(data.history)) throw new Error("Invalid");
+    if (Array.isArray(data.library)) safeSet(LIBRARY_KEY, data.library);
+    if (Array.isArray(data.history)) safeSet(STORAGE_KEY, data.history);
+    if (data.name) safeSet(NAME_KEY, data.name);
+    renderHome();
+    renderHistory();
+    showToast("Restored saved tests & score history!");
+  } catch {
+    showToast("Invalid backup JSON file.", true);
+  }
+});
+document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+  safeSet(STORAGE_KEY, []);
+  renderHistory();
+  renderHome();
+  showToast("History cleared.");
+});
+function renderAdminList() {
+  const lib = getLibrary();
+  const box = document.getElementById("adminTestList");
+  if (!box) return;
+  box.innerHTML = lib.map(t => `
+    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50">
+      <div class="min-w-0">
+        <div class="text-xs font-bold text-slate-800 truncate">${t.title}</div>
+        <div class="text-[11px] text-slate-500">${t.questions.length} Qs &bull; ${t.builtin ? "Built-in" : t.addedDate}</div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button data-adm-load="${t.id}" class="adm-load-btn px-2 py-1 rounded-md bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-semibold text-slate-700">Set Active</button>
+        ${!t.builtin ? `<button data-adm-del="${t.id}" title="Delete test" class="adm-del-btn p-1.5 rounded-md text-rose-500 hover:bg-rose-50"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ""}
+      </div>
+    </div>
+  `).join("");
+  box.querySelectorAll(".adm-load-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const t = getLibrary().find(x => x.id === btn.dataset.admLoad);
+      if (!t) return;
+      state.loadedTestId = t.id;
+      state.loadedTitle = t.title;
+      state.loadedQuestions = t.questions;
+      renderHome();
+      showToast(`Active test set to "${t.title}"`);
+    });
+  });
+  box.querySelectorAll(".adm-del-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      deleteTestFromLibrary(btn.dataset.admDel);
+      renderHome();
+      renderAdminList();
+      showToast("Deleted test from library.");
+    });
+  });
+  if (window.lucide) lucide.createIcons();
+}
+
+let isAdminAuth = false;
+function openAdminPanel() {
+  if (isAdminAuth) {
+    renderAdminList();
+    switchView("viewAdmin");
+  } else {
+    document.getElementById("adminUserInput").value = "";
+    document.getElementById("adminPassInput").value = "";
+    document.getElementById("adminLoginErr").classList.add("hidden");
+    document.getElementById("adminLoginModal").classList.remove("hidden");
+    setTimeout(() => document.getElementById("adminUserInput").focus(), 50);
+  }
+}
+document.getElementById("navAdminBtn").addEventListener("click", openAdminPanel);
+document.getElementById("closeAdminLoginBtn").addEventListener("click", () => document.getElementById("adminLoginModal").classList.add("hidden"));
+document.getElementById("cancelAdminLoginBtn").addEventListener("click", () => document.getElementById("adminLoginModal").classList.add("hidden"));
+document.getElementById("adminLoginForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const u = document.getElementById("adminUserInput").value.trim();
+  const p = document.getElementById("adminPassInput").value;
+  if (u === "admin" && p === "admin") {
+    isAdminAuth = true;
+    document.getElementById("adminLoginModal").classList.add("hidden");
+    renderAdminList();
+    switchView("viewAdmin");
+    showToast("Signed in as Admin");
+  } else {
+    document.getElementById("adminLoginErr").classList.remove("hidden");
+  }
+});
+document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+  isAdminAuth = false;
+  renderHome();
+  switchView("viewHome");
+  showToast("Returned to Student View");
+});
+
+document.getElementById("navHostGuideBtn").addEventListener("click", () => document.getElementById("hostModal").classList.remove("hidden"));
+document.getElementById("closeHostModalBtn").addEventListener("click", () => document.getElementById("hostModal").classList.add("hidden"));
+document.getElementById("okHostModalBtn").addEventListener("click", () => document.getElementById("hostModal").classList.add("hidden"));
+
+// Manual Answer Key Modal
+document.getElementById("skipManualKeyBtn").addEventListener("click", () => document.getElementById("keyWarnModal").classList.add("hidden"));
+document.getElementById("applyManualKeyBtn").addEventListener("click", () => {
+  const raw = document.getElementById("manualKeyInput").value.toUpperCase();
+  let applied = 0;
+  const pairRe = /\b(\d{1,3})\s*[:\-.)\s]\s*([ABCD])\b/g;
+  let m;
+  let foundPairs = false;
+  while ((m = pairRe.exec(raw)) !== null) {
+    foundPairs = true;
+    const n = parseInt(m[1], 10);
+    const q = state.loadedQuestions.find(x => x.id === n);
+    if (q) { q.answer = m[2]; applied++; }
+  }
+  if (!foundPairs) {
+    const seq = raw.match(/[ABCD]/g) || [];
+    seq.forEach((ltr, i) => {
+      if (state.loadedQuestions[i]) { state.loadedQuestions[i].answer = ltr; applied++; }
+    });
+  }
+  document.getElementById("keyWarnModal").classList.add("hidden");
+  renderHome();
+  showToast(`Applied ${applied} manual answer key entries!`);
+});
+
+// Init
+renderHome();
+switchView("viewHome");
+if (window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>
