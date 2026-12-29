@@ -132,7 +132,7 @@
           </span>
           <div id="brandTextWrap" class="leading-tight whitespace-nowrap">
             <div class="text-sm sm:text-base font-bold tracking-tight">Vaani Portal</div>
-            <div id="headerSub" class="text-[11px] text-pink-100 hidden sm:block">Daily 80Q &bull; Tuesday 180Q</div>
+            <div id="headerSub" class="text-[11px] text-pink-100 hidden sm:block">Personal Mock Test Portal</div>
           </div>
         </button>
       </div>
@@ -222,64 +222,25 @@
             <!-- Section Chips -->
             <div id="activeSectionChips" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
 
-            <!-- Launch Mode Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <button id="startDaily80Btn"
-                class="group text-left p-4 rounded-xl border-2 border-pink-200 bg-pink-50/80 hover:bg-pink-50 hover:border-pink-500 transition space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="px-2 py-0.5 rounded-md bg-pink-600 text-white text-[10px] font-bold uppercase tracking-wide">Daily Routine</span>
-                  <i data-lucide="zap" class="w-4 h-4 text-pink-600 group-hover:scale-110 transition"></i>
-                </div>
-                <div class="text-base font-bold text-slate-900">Start 80-Question Test</div>
-                <div id="daily80Desc" class="text-xs text-slate-600">Balanced 20×4 sections &bull; 80 min timer</div>
-              </button>
-
-              <button id="startFullBtn"
-                class="group text-left p-4 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-[#9d174d] transition space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="px-2 py-0.5 rounded-md navy-bg text-white text-[10px] font-bold uppercase tracking-wide">Tuesday Special</span>
-                  <i data-lucide="trophy" class="w-4 h-4 navy-text group-hover:scale-110 transition"></i>
-                </div>
-                <div id="fullBtnLabel" class="text-base font-bold text-slate-900">Start Full 180Q Mock</div>
-                <div id="fullBtnDesc" class="text-xs text-slate-600">Complete exam &bull; 180 min (3 hours)</div>
-              </button>
-            </div>
-
-            <!-- Custom Settings Accordion -->
-            <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
-                <span class="font-semibold text-slate-700">Quick Custom:</span>
-                <label class="flex items-center gap-1.5">
-                  <input id="customCountInput" type="number" min="1" max="300" placeholder="Qs (e.g. 45)"
-                    class="w-24 px-2 py-1 border border-slate-200 rounded-md text-xs font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-pink-500" />
-                </label>
-                <div class="flex items-center gap-1">
-                  <button type="button" data-preset-q="45" class="preset-q-btn px-2 py-0.5 rounded bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-700 text-[11px] font-bold">45</button>
-                  <button type="button" data-preset-q="60" class="preset-q-btn px-2 py-0.5 rounded bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-700 text-[11px] font-bold">60</button>
-                  <button type="button" data-preset-q="80" class="preset-q-btn px-2 py-0.5 rounded bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-700 text-[11px] font-bold">80</button>
-                </div>
-                <input id="customTimerInput" type="number" min="5" max="300" placeholder="Min"
-                  class="w-16 px-2 py-1 border border-slate-200 rounded-md text-xs font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-pink-500" />
+            <!-- Single Clean Student Launch Button -->
+            <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                <span id="studentTimerBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 font-semibold text-slate-800">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-pink-600"></i>
+                  <span id="studentTimerLabel">180 min</span>
+                </span>
+                <span id="studentMarkBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 font-semibold text-slate-800">
+                  +1 / −0.25
+                </span>
               </div>
-              <button id="startCustomBtn" class="px-3.5 py-1.5 rounded-lg navy-bg hover:bg-pink-800 text-white text-xs font-semibold transition">
-                Start Custom
+              <button id="startActiveBtn" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-sm sm:text-base font-bold shadow-md flex items-center justify-center gap-2 transition">
+                <i data-lucide="play" class="w-4 h-4"></i>
+                <span id="startActiveBtnText">Start Test</span>
               </button>
             </div>
           </div>
 
-          <!-- Weekly Planner Strip -->
-          <div class="bg-white rounded-2xl border border-pink-100 shadow-sm p-5">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <i data-lucide="calendar-days" class="w-4 h-4 text-pink-600"></i>
-                Weekly Test Schedule
-              </h3>
-              <span class="text-[11px] text-slate-500">Mon–Sun 80Q &bull; Tue 180Q</span>
-            </div>
-            <div id="weekStrip" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
-          </div>
         </div>
-
       </div>
 
       <!-- Saved Test Library (Persistent across daily uploads) -->
@@ -615,19 +576,35 @@
         </div>
         <div class="lg:col-span-6 space-y-4">
           <div class="bg-white rounded-2xl border border-pink-100 shadow-sm p-5 space-y-3">
-            <h3 class="text-sm font-bold text-slate-900">Default Exam Settings</h3>
-            <div class="flex flex-wrap items-center gap-4 text-xs text-slate-700">
-              <label class="flex items-center gap-2 cursor-pointer select-none">
-                <input id="negMarkToggle" type="checkbox" checked class="w-4 h-4 rounded text-pink-600 focus:ring-pink-500" />
-                <span class="font-medium">−0.25 Negative Marking</span>
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer select-none">
-                <input id="shuffleToggle" type="checkbox" class="w-4 h-4 rounded text-pink-600 focus:ring-pink-500" />
-                <span class="font-medium">Shuffle Questions</span>
-              </label>
+            <h3 class="text-sm font-bold text-slate-900">Timer &amp; Exam Settings (Admin Control)</h3>
+            <div class="space-y-3 text-xs text-slate-700">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Time Limit Mode</label>
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" data-tmode="auto" class="admin-tmode-btn px-2.5 py-2 rounded-lg border text-xs font-semibold transition">Auto (1m/Q)</button>
+                  <button type="button" data-tmode="custom" class="admin-tmode-btn px-2.5 py-2 rounded-lg border text-xs font-semibold transition">Custom Min</button>
+                  <button type="button" data-tmode="none" class="admin-tmode-btn px-2.5 py-2 rounded-lg border text-xs font-semibold transition">No Limit</button>
+                </div>
+              </div>
+              <div id="adminCustomMinWrap" class="hidden flex items-center gap-2">
+                <label for="adminCustomMinInput" class="font-medium text-slate-700">Minutes:</label>
+                <input id="adminCustomMinInput" type="number" min="1" max="360" value="60"
+                  class="w-24 px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-bold focus:outline-none focus:ring-1 focus:ring-pink-500" />
+                <span class="text-[11px] text-slate-500">Applies to student's Start Test</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-4 pt-1 border-t border-slate-100">
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                  <input id="negMarkToggle" type="checkbox" checked class="w-4 h-4 rounded text-pink-600 focus:ring-pink-500" />
+                  <span class="font-medium">−0.25 Negative Marking</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                  <input id="shuffleToggle" type="checkbox" class="w-4 h-4 rounded text-pink-600 focus:ring-pink-500" />
+                  <span class="font-medium">Shuffle Questions</span>
+                </label>
+              </div>
             </div>
             <p class="text-[11px] text-slate-500 leading-relaxed">
-              Tip: Uploading a <strong>.json</strong> test file preserves all crisp SVG figures, passages, and automatic explanations with zero formatting errors.
+              Upload any day's <strong>.json</strong> (45Q, 60Q, 80Q, 180Q, or any size)—Vaani simply taps <strong>Start Test</strong> and gets the exact questions and timer you set here.
             </p>
           </div>
 
@@ -809,7 +786,29 @@ const state = {
 
 const STORAGE_KEY = "jkbopee_cbt_history_v1";
 const LIBRARY_KEY = "jkbopee_cbt_library_v1";
+const SETTINGS_KEY = "jkbopee_cbt_settings_v1";
 const NAME_KEY = "jkbopee_cbt_name_v2";
+
+function getExamSettings() {
+  return Object.assign({ timerMode: "auto", customMinutes: 60, negMark: true, shuffle: false }, safeGet(SETTINGS_KEY, {}));
+}
+function saveExamSettings(patch) {
+  const next = Object.assign(getExamSettings(), patch);
+  safeSet(SETTINGS_KEY, next);
+  return next;
+}
+function getEffectiveMinutes(qCount) {
+  const st = getExamSettings();
+  if (st.timerMode === "none") return 0; // 0 means No Time Limit
+  if (st.timerMode === "custom") return Math.max(1, Number(st.customMinutes) || qCount);
+  return Math.max(1, qCount);
+}
+function formatTimerSummary(qCount) {
+  const st = getExamSettings();
+  if (st.timerMode === "none") return "No time limit";
+  const m = getEffectiveMinutes(qCount);
+  return m >= 60 && m % 60 === 0 ? `${m} min (${m/60} hr${m>60?'s':''})` : `${m} min`;
+}
 
 function getLibrary() {
   const custom = safeGet(LIBRARY_KEY, []);
@@ -911,27 +910,8 @@ function renderHome() {
   const savedName = safeGet(NAME_KEY, "Vaani");
   document.getElementById("studentNameInput").value = savedName || "Vaani";
 
-  // Day-of-week schedule badge
-  const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const todayIdx = new Date().getDay();
-  const isTue = todayIdx === 2;
-  document.getElementById("todayBadge").textContent = isTue
-    ? "Today is Tuesday • Full 180Q Mock Recommended!"
-    : `Today is ${days[todayIdx]} • Daily 80Q Sprint Recommended`;
-
-  const strip = document.getElementById("weekStrip");
-  strip.innerHTML = days.map((d, idx) => {
-    const active = idx === todayIdx;
-    const tue = idx === 2;
-    return `<div class="rounded-xl p-2 text-center border ${
-      active
-        ? (tue ? "navy-bg text-white border-[#9d174d] shadow-sm" : "bg-pink-600 text-white border-pink-600 shadow-sm")
-        : (tue ? "bg-fuchsia-50 text-fuchsia-900 border-fuchsia-200" : "bg-slate-50 text-slate-600 border-slate-200")
-    }">
-      <div class="text-[11px] font-bold">${d}</div>
-      <div class="text-[10px] font-semibold mt-0.5 opacity-90">${tue ? "180Q" : "80Q"}</div>
-    </div>`;
-  }).join("");
+  // Dynamic active test badge (no hardcoded weekly schedule)
+  document.getElementById("todayBadge").textContent = `Active: ${state.loadedTitle} • ${state.loadedQuestions.length} Qs`;
 
   // Active test metadata
   const qs = state.loadedQuestions;
@@ -951,12 +931,10 @@ function renderHome() {
     </div>`
   ).join("");
 
-  const dailyCount = Math.min(80, qs.length);
-  document.getElementById("daily80Desc").textContent = qs.length >= 80
-    ? `Balanced ${secList.length > 1 ? Math.floor(80 / secList.length) + "×" + secList.length : "80"} questions • ${dailyCount} min`
-    : `All ${dailyCount} loaded questions • ${dailyCount} min`;
-  document.getElementById("fullBtnLabel").textContent = `Start Full ${qs.length}Q Mock`;
-  document.getElementById("fullBtnDesc").textContent = `Complete paper • ${qs.length} min (${(qs.length/60).toFixed(1).replace(/\.0$/,'')} hr${qs.length>=120?'s':''})`;
+  const eSet = getExamSettings();
+  document.getElementById("studentTimerLabel").textContent = formatTimerSummary(qs.length);
+  document.getElementById("studentMarkBadge").textContent = eSet.negMark ? "+1 / −0.25" : "+1 / No neg.";
+  document.getElementById("startActiveBtnText").textContent = `Start ${qs.length}Q Test`;
 
   // Render Saved Test Library cards
   const lib = getLibrary();
@@ -1011,7 +989,7 @@ function renderHome() {
       state.loadedTestId = t.id;
       state.loadedTitle = t.title;
       state.loadedQuestions = t.questions;
-      startExam(t.questions, t.title, t.questions.length, "full", t.id);
+      startExam(t.questions, t.title, getEffectiveMinutes(t.questions.length), "full", t.id);
     });
   });
   libGrid.querySelectorAll(".lib-review-btn").forEach(btn => {
@@ -1102,8 +1080,10 @@ function startExam(questions, title, minutes, mode, testId = null) {
   state.responses = {};
   state.marked = new Set();
   state.visited = new Set([0]);
-  state.totalSeconds = Math.max(60, Math.round(minutes * 60));
+  state.noTimer = (minutes === 0);
+  state.totalSeconds = state.noTimer ? 0 : Math.max(60, Math.round(minutes * 60));
   state.remainingSeconds = state.totalSeconds;
+  state.elapsedSeconds = 0;
   state.paused = false;
   state.startedAt = Date.now();
 
@@ -1121,24 +1101,33 @@ function startExam(questions, title, minutes, mode, testId = null) {
 function startTimer() {
   clearInterval(state.timerId);
   const update = () => {
-    document.getElementById("timerText").textContent = fmtTime(state.remainingSeconds);
     const pill = document.getElementById("timerPill");
-    if (state.remainingSeconds <= 300) {
-      pill.className = "flex items-center gap-1 bg-rose-600/90 border border-rose-300 rounded-lg px-2 py-1.5 text-[11px] sm:text-sm font-mono font-bold whitespace-nowrap animate-pulse";
-    } else {
+    if (state.noTimer) {
+      document.getElementById("timerText").textContent = fmtTime(state.elapsedSeconds);
       pill.className = "flex items-center gap-1 bg-white/10 border border-white/20 rounded-lg px-2 py-1.5 text-[11px] sm:text-sm font-mono font-bold whitespace-nowrap";
+    } else {
+      document.getElementById("timerText").textContent = fmtTime(state.remainingSeconds);
+      if (state.remainingSeconds <= 300) {
+        pill.className = "flex items-center gap-1 bg-rose-600/90 border border-rose-300 rounded-lg px-2 py-1.5 text-[11px] sm:text-sm font-mono font-bold whitespace-nowrap animate-pulse";
+      } else {
+        pill.className = "flex items-center gap-1 bg-white/10 border border-white/20 rounded-lg px-2 py-1.5 text-[11px] sm:text-sm font-mono font-bold whitespace-nowrap";
+      }
     }
   };
   update();
   state.timerId = setInterval(() => {
     if (state.paused) return;
-    state.remainingSeconds--;
-    update();
-    if (state.remainingSeconds <= 0) {
-      clearInterval(state.timerId);
-      showToast("Time is up! Submitting automatically.");
-      finalizeExam();
+    state.elapsedSeconds++;
+    if (!state.noTimer) {
+      state.remainingSeconds--;
+      if (state.remainingSeconds <= 0) {
+        clearInterval(state.timerId);
+        showToast("Time is up! Submitting automatically.");
+        finalizeExam();
+        return;
+      }
     }
+    update();
   }, 1000);
 }
 
@@ -1315,7 +1304,7 @@ function finalizeExam() {
   document.getElementById("submitModal").classList.add("hidden");
 
   const qs = state.activeQuestions;
-  const elapsed = Math.max(1, state.totalSeconds - state.remainingSeconds);
+  const elapsed = state.noTimer ? Math.max(1, state.elapsedSeconds) : Math.max(1, state.totalSeconds - state.remainingSeconds);
   const penaltyPerWrong = state.negMark ? 0.25 : 0;
 
   let correct = 0, wrong = 0, skipped = 0;
@@ -1561,7 +1550,7 @@ function renderHistory() {
       const lib = getLibrary();
       const t = lib.find(x => x.id === h.testId) || lib.find(x => x.title === h.title);
       if (!t) { showToast("Original test no longer in library.", true); return; }
-      startExam(t.questions, t.title, t.questions.length, "full", t.id);
+      startExam(t.questions, t.title, getEffectiveMinutes(t.questions.length), "full", t.id);
     });
   });
 }
@@ -1736,29 +1725,44 @@ document.getElementById("brandBtn").addEventListener("click", () => {
   }
 });
 
-document.getElementById("startDaily80Btn").addEventListener("click", () => {
-  const dailyQs = pickDaily80(state.loadedQuestions);
-  const mins = Math.max(5, Number(document.getElementById("customTimerInput").value) || dailyQs.length);
-  startExam(dailyQs, `${state.loadedTitle} (Daily ${dailyQs.length}Q)`, mins, "daily");
+document.getElementById("startActiveBtn").addEventListener("click", () => {
+  const mins = getEffectiveMinutes(state.loadedQuestions.length);
+  startExam(state.loadedQuestions, state.loadedTitle, mins, "full", state.loadedTestId);
 });
 
-document.getElementById("startFullBtn").addEventListener("click", () => {
-  const mins = Math.max(5, Number(document.getElementById("customTimerInput").value) || state.loadedQuestions.length);
-  startExam(state.loadedQuestions, state.loadedTitle, mins, "full");
-});
-
-document.querySelectorAll(".preset-q-btn").forEach(btn => {
+// Wire Admin Timer & Exam Settings
+function syncAdminSettingsUI() {
+  const st = getExamSettings();
+  document.getElementById("negMarkToggle").checked = !!st.negMark;
+  document.getElementById("shuffleToggle").checked = !!st.shuffle;
+  document.getElementById("adminCustomMinInput").value = st.customMinutes || 60;
+  document.getElementById("adminCustomMinWrap").classList.toggle("hidden", st.timerMode !== "custom");
+  document.querySelectorAll(".admin-tmode-btn").forEach(b => {
+    const act = b.dataset.tmode === st.timerMode;
+    b.className = act
+      ? "admin-tmode-btn px-2.5 py-2 rounded-lg border text-xs font-bold bg-pink-600 text-white border-pink-600 transition"
+      : "admin-tmode-btn px-2.5 py-2 rounded-lg border text-xs font-semibold bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 transition";
+  });
+}
+document.querySelectorAll(".admin-tmode-btn").forEach(btn => {
   btn.addEventListener("click", () => {
-    document.getElementById("customCountInput").value = btn.dataset.presetQ;
+    saveExamSettings({ timerMode: btn.dataset.tmode });
+    syncAdminSettingsUI();
+    renderHome();
   });
 });
-
-document.getElementById("startCustomBtn").addEventListener("click", () => {
-  const rawN = Number(document.getElementById("customCountInput").value);
-  const customQs = rawN > 0 ? pickBalancedN(state.loadedQuestions, rawN) : state.loadedQuestions;
-  const mins = Math.max(5, Number(document.getElementById("customTimerInput").value) || customQs.length);
-  startExam(customQs, `${state.loadedTitle} (${customQs.length}Q)`, mins, "custom");
+document.getElementById("adminCustomMinInput").addEventListener("input", e => {
+  saveExamSettings({ customMinutes: Math.max(1, Number(e.target.value) || 60) });
+  renderHome();
 });
+document.getElementById("negMarkToggle").addEventListener("change", e => {
+  saveExamSettings({ negMark: e.target.checked });
+  renderHome();
+});
+document.getElementById("shuffleToggle").addEventListener("change", e => {
+  saveExamSettings({ shuffle: e.target.checked });
+});
+syncAdminSettingsUI();
 
 document.getElementById("resetStarterBtn").addEventListener("click", () => {
   state.loadedTestId = "starter_2023_180";
@@ -1811,6 +1815,9 @@ document.getElementById("jsonFileInput").addEventListener("change", async e => {
     const qs = Array.isArray(data) ? data : data.questions;
     if (!Array.isArray(qs) || qs.length === 0) throw new Error("Invalid");
     const tTitle = data.title || f.name.replace(/\.json$/i, "");
+    if (data.noTimer === true) saveExamSettings({ timerMode: "none" });
+    else if (typeof data.timerMinutes === "number" && data.timerMinutes > 0) saveExamSettings({ timerMode: "custom", customMinutes: data.timerMinutes });
+    syncAdminSettingsUI();
     state.loadedTestId = saveTestToLibrary(tTitle, qs, "JSON");
     state.loadedTitle = tTitle;
     state.loadedQuestions = qs;
